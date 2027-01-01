@@ -110,22 +110,25 @@ r('width:min(82px,21vw);height:auto}',"""width:min(82px,21vw);aspect-ratio:506/5
 #modeBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #modeBtn .moon{fill:currentColor;stroke:none}
 :root:not([data-mode="dark"]) #modeBtn .sun,:root[data-mode="dark"] #modeBtn .moon{display:none}
+.now .tag{align-self:center}
 .now #ko:not(.long),.now #km:not(.long),.now #count{text-align:center}
 #msg{text-align:center}""")
 r('header h1{font-size:32px;','header h1{font-size:clamp(23px,7.4vw,31px);')
 r(':root[data-skin] header h1,:root[data-skin] .tabs button{font-family:var(--kmt);font-weight:400;letter-spacing:.01em}',':root[data-skin] .tabs button{font-family:var(--kmt);font-weight:400;letter-spacing:.01em}\n:root[data-skin] header h1{font-weight:700;letter-spacing:-.01em}')
 r('header .site{margin:0;font-size:14px;line-height:1.7;opacity:.85}','header .site{margin:0;font-size:14px;line-height:1.7;color:var(--ink)}')
-# day or night: the choice is kept on this phone; before the first tap it follows the phone
+# day or night: night is the default, and the choice is kept on this phone
 r('<meta name="theme-color" content="#17110d">','''<meta name="theme-color" content="#16110c">
 <script>
-(()=>{const R=document.documentElement,Q=matchMedia('(prefers-color-scheme:dark)');let t=null;try{t=localStorage.getItem('sdabMode')}catch(e){}
-  if(t!=='dark'&&t!=='light')t=null;
-  const put=()=>{const m=t||(Q.matches?'dark':'light');R.dataset.theme=R.dataset.mode=m;document.querySelector('meta[name=theme-color]').content=m==='dark'?'#16110c':'#f4ead8';
+(()=>{const R=document.documentElement;let t=null;try{t=localStorage.getItem('sdabMode')}catch(e){}
+  if(t!=='light')t='dark';
+  const put=()=>{const m=t;R.dataset.theme=R.dataset.mode=m;document.querySelector('meta[name=theme-color]').content=m==='dark'?'#16110c':'#f4ead8';
     const b=document.getElementById('modeBtn');if(b){const x=m==='dark'?'ប្ដូរទៅពណ៌ថ្ងៃ':'ប្ដូរទៅពណ៌យប់';b.setAttribute('aria-label',x);b.title=x}};
-  put();Q.addEventListener('change',()=>{if(!t)put()});
+  put();
   document.addEventListener('DOMContentLoaded',()=>{put();document.getElementById('modeBtn').onclick=()=>{t=R.dataset.mode==='dark'?'light':'dark';try{localStorage.setItem('sdabMode',t)}catch(e){}put()}});
 })();
 </script>''')
+# the number counts inside its own section, like the list below
+s,k=re.subn(r"\$\('count'\)\.textContent=[^;]*;","{const own=queue.filter(x=>x.sec===q.sec);$('count').textContent=(own.indexOf(q)+1)+' / '+own.length;}",s);assert k==1,k
 assert 'Claude' not in re.sub(r'/\*.*?\*/','',s),[m.group(0) for m in re.finditer('.{30}Claude.{30}',s)]
 (root/'site/index.html').write_text(s,encoding='utf-8')
 print('site/index.html',len(s))
