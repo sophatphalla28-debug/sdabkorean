@@ -3,16 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ស្តាប់កូរ៉េ · Sdab Korean</title>
-<meta name="description" content="ស្តាប់កូរ៉េ៖ ស្ដាប់មេរៀនភាសាកូរ៉េជាភាសាខ្មែរ ត្រៀមប្រឡង KIIP (사회통합프로그램) កម្រិត ៣។ ពាក្យ វេយ្យាករណ៍ សន្ទនា រឿង និងតេស្ត។">
-<meta property="og:title" content="ស្តាប់កូរ៉េ · Sdab Korean">
+<title>sdabkorean</title>
+<meta name="description" content="sdabkorean៖ ស្ដាប់មេរៀនភាសាកូរ៉េជាភាសាខ្មែរ ត្រៀមប្រឡង KIIP (사회통합프로그램) កម្រិត ៣។ ពាក្យ វេយ្យាករណ៍ សន្ទនា រឿង និងតេស្ត។">
+<meta property="og:title" content="sdabkorean">
 <meta property="og:description" content="ស្ដាប់មេរៀនភាសាកូរ៉េ ត្រៀមប្រឡង KIIP កម្រិត ៣ ជាភាសាខ្មែរ">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#17110d">
+<meta name="theme-color" content="#16110c">
+<script>
+(()=>{const R=document.documentElement,Q=matchMedia('(prefers-color-scheme:dark)');let t=null;try{t=localStorage.getItem('sdabMode')}catch(e){}
+  if(t!=='dark'&&t!=='light')t=null;
+  const put=()=>{const m=t||(Q.matches?'dark':'light');R.dataset.theme=R.dataset.mode=m;document.querySelector('meta[name=theme-color]').content=m==='dark'?'#16110c':'#f4ead8';
+    const b=document.getElementById('modeBtn');if(b){const x=m==='dark'?'ប្ដូរទៅពណ៌ថ្ងៃ':'ប្ដូរទៅពណ៌យប់';b.setAttribute('aria-label',x);b.title=x}};
+  put();Q.addEventListener('change',()=>{if(!t)put()});
+  document.addEventListener('DOMContentLoaded',()=>{put();document.getElementById('modeBtn').onclick=()=>{t=R.dataset.mode==='dark'?'light':'dark';try{localStorage.setItem('sdabMode',t)}catch(e){}put()}});
+})();
+</script>
 <meta property="og:image" content="https://sophatphalla28-debug.github.io/sdabkorean/share.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-title" content="ស្តាប់កូរ៉េ">
+<meta name="apple-mobile-web-app-title" content="sdabkorean">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+Khmer:wght@400;600&family=Moul&family=Battambang:wght@400;700&display=swap">
 <style>
 :root{ /* layout: one column, big now-playing card on top, controls, then the playlist */
@@ -36,7 +45,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 :root[data-skin] .tabs button,:root[data-skin] #ddBtn{border-color:var(--edge);border-radius:999px}
 :root[data-skin] .ctl button{border-color:var(--edge);border-radius:18px}
 :root[data-skin] .now{border-color:var(--edge)}
-:root[data-skin] header h1,:root[data-skin] .tabs button{font-family:var(--kmt);font-weight:400;letter-spacing:.01em}
+:root[data-skin] .tabs button{font-family:var(--kmt);font-weight:400;letter-spacing:.01em}
+:root[data-skin] header h1{font-weight:700;letter-spacing:-.01em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -44,19 +54,22 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <main>
 
 <style>
-header h1{font-size:32px;margin:0;padding-top:8px;font-weight:700;text-wrap:balance;line-height:1.5}
+header h1{font-size:clamp(23px,7.4vw,31px);margin:0;padding-top:8px;font-weight:700;text-wrap:balance;line-height:1.5}
 header .hrow{position:relative}
-header .logo{position:absolute;left:max(0px,calc(50% - 176px));top:22px;width:min(82px,21vw);height:auto}
-header .site{margin:0;font-size:14px;line-height:1.7;opacity:.85}
+header .logo{position:absolute;left:max(0px,calc(50% - 176px));top:22px;width:min(82px,21vw);aspect-ratio:506/544;background:var(--accent);-webkit-mask:url(logo.svg) center/contain no-repeat;mask:url(logo.svg) center/contain no-repeat}
+#modeBtn{position:absolute;right:max(0px,calc(50% - 176px));top:14px;width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid var(--edge);border-radius:50%;background:var(--card);color:var(--accent);cursor:pointer}
+#modeBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#modeBtn .moon{fill:currentColor;stroke:none}
+:root:not([data-mode="dark"]) #modeBtn .sun,:root[data-mode="dark"] #modeBtn .moon{display:none}
+.now #ko:not(.long),.now #km:not(.long),.now #count{text-align:center}
+#msg{text-align:center}
+header .site{margin:0;font-size:14px;line-height:1.7;color:var(--ink)}
 .hrow{display:flex;align-items:center;gap:12px;margin-top:6px}
 .hrow .htxt{flex:1;min-width:0;text-align:center}
 .hspace{flex:none;width:64px}
 @media (max-width:420px){.hspace{width:34px}.towers{width:52px;height:33px}}
 .towers{flex:none;width:64px;height:40px;color:var(--accent)}
 header p{margin:2px 0 0;color:var(--muted);font-size:14px}
-#lsub{margin-top:5px;line-height:1.35}
-#lsub .km{display:block;color:var(--blue);font-size:19px;font-weight:600}
-#lsub .ko{display:block;color:var(--blue);font-size:16px;font-weight:500;opacity:.85;margin-top:1px}
 .lnav{margin-top:10px;position:relative}
 .lnav[hidden],#ddList[hidden]{display:none}
 #ddBtn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font-size:16px;text-align:left}
@@ -68,10 +81,10 @@ header p{margin:2px 0 0;color:var(--muted);font-size:14px}
 <header>
   <div class="kbach" aria-hidden="true"></div>
   <div class="hrow"><div class="htxt">
-  <img class="logo" src="logo.svg" width="92" height="98" alt="">
-  <h1>ស្តាប់កូរ៉េ</h1>
+  <span class="logo" aria-hidden="true"></span>
+  <button id="modeBtn" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100L7 17M17 7l2.100-2.100"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+  <h1>sdabkorean</h1>
   <p id="ltitle" class="site">ត្រៀមប្រឡង KIIP<br>사회통합프로그램<br>កម្រិត ៣ · មេរៀន ១</p>
-  <p id="lsub"><span class="km">ជីវិតការងារ</span><span class="ko">직장 생활</span></p>
   </div></div>
   <div class="lnav" id="nav1">
     <button id="ddBtn" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="ddTxt"></span><span class="car">▼</span></button>
@@ -415,7 +428,7 @@ function build(){
 }
 let shownSec=null,ansOpen=false,ansFor=null;
 function media(){const m=navigator.mediaSession,q=queue[idx];if(!m||!q)return;
-  try{m.metadata=new MediaMetadata({title:(q.short||q.ko).slice(0,80),artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}],artist:'ស្តាប់កូរ៉េ · '+lname(L)});m.playbackState=playing?'playing':'paused'}catch(e){}}
+  try{m.metadata=new MediaMetadata({title:(q.short||q.ko).slice(0,80),artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}],artist:'sdabkorean · '+lname(L)});m.playbackState=playing?'playing':'paused'}catch(e){}}
 try{const m=navigator.mediaSession;if(m){m.setActionHandler('play',()=>{if(!playing)start()});m.setActionHandler('pause',()=>{if(playing)stop()});m.setActionHandler('nexttrack',()=>jump(idx+1));m.setActionHandler('previoustrack',()=>jump(idx-1))}}catch(e){}
 const hasAns=q=>!!q.long&&(q.sec==='x'||q.ko.includes('\n\n'));
 function show(){
@@ -710,7 +723,6 @@ function loadLesson(i){
   if(playing)stop();
   S.lesson=i;save();loadLessonData(i);idx=0;queue=[];build();chips();
   $('ltitle').lastChild.textContent='កម្រិត ៣ · មេរៀន '+KH(L.n);
-  $('lsub').innerHTML='';{const k=document.createElement('span');k.className='km';k.textContent=L.km;const o=document.createElement('span');o.className='ko';o.lang='ko';o.textContent=L.ko;$('lsub').append(k,o)}
   renderNav();
   if(!$('quizView').hidden)newQuiz();
 }
