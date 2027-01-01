@@ -1,0 +1,91 @@
+"""Make site/index.html from the app page: swap the Claude voice for recorded audio files.
+python3 tools/build_site.py APP.html"""
+import re,sys,pathlib
+root=pathlib.Path(__file__).resolve().parent.parent
+s=open(sys.argv[1],encoding='utf-8').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:70]);s=s.replace(a,b)
+s,k=re.subn(r'<meta name="claude:search"[^>]*>\n?','<meta name="description" content="ស្តាប់កូរ៉េ៖ ស្ដាប់មេរៀនភាសាកូរ៉េជាភាសាខ្មែរ ត្រៀមប្រឡង KIIP (사회통합프로그램) កម្រិត ៣។ ពាក្យ វេយ្យាករណ៍ សន្ទនា រឿង និងតេស្ត។">\n<meta property="og:title" content="ស្តាប់កូរ៉េ · Sdab Korean">\n<meta property="og:description" content="ស្ដាប់មេរៀនភាសាកូរ៉េ ត្រៀមប្រឡង KIIP កម្រិត ៣ ជាភាសាខ្មែរ">\n<meta property="og:type" content="website">\n<meta name="theme-color" content="#17110d">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n',s);assert k==1
+r('<title>ស្តាប់កូរ៉េ</title>','<title>ស្តាប់កូរ៉េ · Sdab Korean</title>')
+SHIM=r'''<script>
+/* recorded audio files, with the same controls the player already uses */
+const AUD=(()=>{
+  const A=new Audio();A.preload='auto';
+  let line=()=>{},posf=()=>{},my=0,active=false,warm=false,cur=null;const maps={};
+  const SIL={300:'silence-300.mp3',1500:'silence-1500.mp3',4000:'silence-4000.mp3',5000:'silence-5000.mp3'};
+  const load=n=>maps[n]||(maps[n]=fetch('audio/lesson-'+n+'.json',{cache:'no-cache'}).then(r=>{if(r.status===404)return null;if(!r.ok)throw 0;return r.json()}).catch(()=>{delete maps[n];return undefined}));
+  A.addEventListener('timeupdate',()=>{if(active)posf({ms:A.currentTime*1000})});
+  function play(url,rate){return new Promise((res,rej)=>{
+    const off=()=>{A.onended=A.onerror=A.onpause=null};cur=()=>{off();rej({code:'stopped',reason:'replaced'})};
+    A.onended=()=>{off();res()};A.onerror=()=>{off();rej({code:'upstream_error'})};
+    A.onpause=()=>{if(!A.ended&&active){off();rej({code:'stopped',reason:'viewer_stopped'})}};
+    A.src=url;A.defaultPlaybackRate=rate;A.playbackRate=rate;
+    A.play().catch(e=>{if(e&&e.name==='AbortError')return;off();rej({code:e&&e.name==='NotAllowedError'?'blocked':'upstream_error'})});
+  })}
+  const halt=()=>{my++;active=false;const c=cur;cur=null;if(c)c();A.pause()};
+  return {
+    onLine(f){line=f},onPosition(f){posf=f},onState(){},
+    setRate(r){A.defaultPlaybackRate=r;if(active)A.playbackRate=r},
+    time:()=>A.currentTime*1000,
+    unlock(){if(warm)return;warm=true;A.src=SIL[300];A.play().catch(()=>{warm=false})},
+    async stop(){halt()},
+    async pause(ms){halt();const n=my;active=true;try{await play(SIL[ms]||SIL[300],1)}catch(e){if(n!==my)return;if(e.reason==='viewer_stopped')throw e}finally{if(n===my)active=false}},
+    async speak(lines,opt){
+      halt();const n=my,m=await load(L.n);
+      if(n!==my)throw {code:'stopped',reason:'replaced'};
+      if(m===null)throw {code:'not_recorded'};
+      if(!m)throw {code:'upstream_error'};
+      const f=lines.map(l=>{const t=m[l.language]&&m[l.language][l.text.trim()];return t?{url:'audio/'+t[0]+'.mp3',w:t[1]}:null});
+      if(!f.some(Boolean))throw {code:'not_recorded'};
+      active=true;
+      try{for(let i=0;i<lines.length;i++){
+        if(!f[i])continue;
+        for(let k=i+1;k<=i+2;k++)if(f[k])fetch(f[k].url).catch(()=>{});
+        lines[i].times=f[i].w;line({line:i,id:lines[i].id,times:f[i].w});
+        await play(f[i].url,(opt&&opt.rate)||1);
+        if(n!==my)throw {code:'stopped',reason:'replaced'};
+      }}finally{if(n===my)active=false}
+      return {};
+    }};
+})();
+window.claude={use:async()=>AUD};
+</script>
+'''
+i=s.index('<script>\nconst W=');s=s[:i]+SHIM+s[i:]
+# real word times when a recording has them
+r("lineBegin(curLines[+m[2]])","{const l=curLines[+m[2]];if(l){l.times=e.times;lineBegin(l)}}")
+r("  if(l.language!=='ko'){markRange(el,at,at+l.show.length);return}\n","""  if(l.times&&l.times.length){const k=l.text.indexOf(l.show);HL.words=l.times.map(t=>({a:t[0]-Math.max(k,0),b:t[1]-Math.max(k,0),s:t[2],e:t[3]})).filter(w=>w.a>=0&&w.b<=l.show.length);
+    if(HL.words.length&&(k>=0||l.show===l.text)){HL.timed=true;tickHL();hlTimer=setInterval(tickHL,60);return}HL.words=[]}
+  if(l.language!=='ko'){markRange(el,at,at+l.show.length);return}
+""")
+r("  const now=performance.now();\n  const el=HL.pos","""  if(HL.timed){const t=AUD.time();let i=-1;HL.words.forEach((w,k)=>{if(t>=w.s-40)i=k});if(i>=0&&i!==HL.last){HL.last=i;const w=HL.words[i];markRange(HL.el,HL.at+w.a,HL.at+w.b)}return}
+  const now=performance.now();
+  const el=HL.pos""")
+# story stays Korean voice only
+r("if(S.km&&q.km&&q.tag!=='រូបមន្ត')","if(S.km&&q.km&&q.sec!=='s'&&q.tag!=='រូបមន្ត')")
+# silent files instead of timers, so the lesson keeps going with the screen off
+r("pos=b.next;await sleep(b.pause);","pos=b.next;try{await T.pause(b.pause)}catch(e){if(live())stop();return}")
+r("  try{if(navigator.wakeLock)lock=await navigator.wakeLock.request('screen')}catch(e){}\n","")
+r("$('play').onclick=()=>{unlockPhone();","$('play').onclick=()=>{AUD.unlock();")
+r("  run();\n}\nfunction stop(m){","  media();run();\n}\nfunction stop(m){")
+r("function show(){\n  const q=queue[idx];\n","function show(){\n  const q=queue[idx];if(playing)media();\n")
+r("let shownSec=null;\n","""let shownSec=null;
+function media(){const m=navigator.mediaSession,q=queue[idx];if(!m||!q)return;
+  try{m.metadata=new MediaMetadata({title:(q.short||q.ko).slice(0,80),artist:'ស្តាប់កូរ៉េ · '+lname(L)});m.playbackState=playing?'playing':'paused'}catch(e){}}
+try{const m=navigator.mediaSession;if(m){m.setActionHandler('play',()=>{if(!playing)start()});m.setActionHandler('pause',()=>{if(playing)stop()});m.setActionHandler('nexttrack',()=>jump(idx+1));m.setActionHandler('previoustrack',()=>jump(idx-1))}}catch(e){}
+""")
+r("const M_CL='កំពុងអាន... (សំឡេង Claude)';","const M_CL='កំពុងអាន...';")
+r("        if(c==='not_granted'){","""        if(c==='not_recorded'){stop('មេរៀននេះមិនទាន់មានសំឡេងទេ។ សូមជ្រើសរើសមេរៀនផ្សេង។');return}
+        if(c==='blocked'){stop('សូមចុច «ចាប់ផ្ដើមស្ដាប់» ម្ដងទៀត។');return}
+        if(c==='not_granted'){""")
+r("'សំឡេង Claude មានបញ្ហាបណ្ដោះអាសន្ន ('+c+')។","'អ៊ីនធឺណិត ឬសំឡេងមានបញ្ហា។")
+s=re.sub(r"const mWait=ms=>.*\n","const mWait=()=>'';\n",s)
+# voice choice is gone: one recorded voice per language
+s,k=re.subn(r'  <div class="row" id="voices">.*?</div>\n  <p id="vnote"[^\n]*\n','',s,flags=re.S);assert k==1
+s,k=re.subn(r"\$\('voices'\)\.onclick=async.*?\n\n(?=/\* ---- quiz)",'\n',s,flags=re.S);assert k==1
+r("if(!playing&&$('quizView').hidden)speak([{text:'이 속도로 읽어요.',language:'ko',lang:'ko-KR',rate:S.rate}]).catch(()=>{})","")
+r("function oSay(t,el){if(playing)stop();","function oSay(t,el){if(playing)stop();AUD.unlock();")
+assert 'Claude' not in re.sub(r'/\*.*?\*/','',s),[m.group(0) for m in re.finditer('.{30}Claude.{30}',s)]
+(root/'site/index.html').write_text(s,encoding='utf-8')
+print('site/index.html',len(s))
