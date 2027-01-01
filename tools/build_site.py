@@ -86,12 +86,12 @@ s,k=re.subn(r'  <div class="row" id="voices">.*?</div>\n  <p id="vnote"[^\n]*\n'
 s,k=re.subn(r"\$\('voices'\)\.onclick=async.*?\n\n(?=/\* ---- quiz)",'\n',s,flags=re.S);assert k==1
 r("if(!playing&&$('quizView').hidden)speak([{text:'이 속도로 읽어요.',language:'ko',lang:'ko-KR',rate:S.rate}]).catch(()=>{})","")
 r("function oSay(t,el){if(playing)stop();","function oSay(t,el){if(playing)stop();AUD.unlock();")
-# the site's own logo, centred above the name
+# the site's own logo, on the left of the name; the texts stay centred
 s,k=re.subn(r'<svg class="towers".*?</svg>','',s,count=1,flags=re.S);assert k==1
 r('<div class="hspace" aria-hidden="true"></div>','')
 r('<h1>ស្តាប់កូរ៉េ</h1>','<img class="logo" src="logo.svg" width="92" height="98" alt="">\n  <h1>ស្តាប់កូរ៉េ</h1>')
-r('header .site{','header .logo{display:block;width:92px;height:auto;margin:14px auto 8px}\nheader .site{')
-r('font-size:32px;margin:0;padding-top:8px;','font-size:32px;margin:0;padding-top:2px;')
+r('header .site{','header .hrow{position:relative}\nheader .logo{position:absolute;left:max(0px,calc(50% - 176px));top:22px;width:min(82px,21vw);height:auto}\nheader .site{')
+r('font-size:32px;margin:0;padding-top:8px;','font-size:32px;margin:0;padding-top:8px;')
 r("artist:'ស្តាប់កូរ៉េ · '+lname(L)","artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}],artist:'ស្តាប់កូរ៉េ · '+lname(L)")
 assert 'Claude' not in re.sub(r'/\*.*?\*/','',s),[m.group(0) for m in re.finditer('.{30}Claude.{30}',s)]
 (root/'site/index.html').write_text(s,encoding='utf-8')

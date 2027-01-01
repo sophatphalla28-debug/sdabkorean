@@ -13,7 +13,8 @@ const key=n=>{const v=(process.env[n]||'').trim();if(!v)throw new Error('The sec
 class Fatal extends Error{}
 let used={ko:0,km:0};
 
-async function retry(f){for(let i=0;;i++){try{return await f()}catch(e){if(e instanceof Fatal||i>=5)throw e;await sleep((GAP===null?4000:5)*2**i)}}}
+// a "too many requests" answer waits a full minute and is tried many times; other errors a few times
+async function retry(f){for(let i=0;;i++){try{return await f()}catch(e){const busy=/429|code 1002|too many/i.test(e.message);if(e instanceof Fatal||i>=(busy?20:6))throw e;await sleep(GAP===null?(busy?60000+Math.random()*15000:4000*2**i):5)}}}
 async function minimax(text,voice){
   const r=await fetch(MM+'/v1/t2a_v2',{method:'POST',signal:AbortSignal.timeout(90000),headers:{Authorization:'Bearer '+key('MINIMAX_API_KEY'),'Content-Type':'application/json'},
     body:JSON.stringify({model:CFG.ko.model,text,stream:false,language_boost:'Korean',output_format:'hex',subtitle_enable:true,subtitle_type:'word',
@@ -79,7 +80,7 @@ async function finish(buf,file,tok){
     if(st.length&&(en.length<st.length||en.at(-1)>dur-0.06)&&st.at(-1)>from+0.1)to=Math.min(dur,st.at(-1)+0.15);
     const mean=num(/mean_volume: (-?[\d.]+)/),max=num(/max_volume: (-?[\d.]+)/),gain=Math.min(-19-mean,-1-max);
     fs.mkdirSync(path.dirname(file),{recursive:true});
-    await run('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',tmp,'-af',`atrim=${from}:${to},asetpts=PTS-STARTPTS,volume=${gain.toFixed(1)}dB,apad=pad_dur=0.12`,'-ac','1','-ar','32000','-b:a','64k','-map_metadata','-1',file]);
+    await run('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',tmp,'-af',`atrim=${from}:${to},asetpts=PTS-STARTPTS,volume=${gain.toFixed(1)}dB,apad=pad_dur=0.12`,'-ac','1','-ar','32000','-b:a','64k','-map_metadata','-1','-f','mp3',file+'.tmp']);fs.renameSync(file+'.tmp',file);
     return tok.map(([a,b,s,e])=>[a,b,Math.max(0,Math.round(s-from*1000)),Math.max(0,Math.round(e-from*1000))]);
   }finally{fs.rmSync(tmp,{force:true})}
 }
@@ -95,13 +96,13 @@ async function lessons(from,to){
   for(const l of all)if(l.n>=from&&l.n<=to){const id=idOf(l.lang,l.text);if(!db[id]||!fs.existsSync(path.join(OUT,id+'.mp3')))todo[l.lang].set(id,l.text)}
   console.log(`To record: Korean ${todo.ko.size} lines, Khmer ${todo.km.size} lines`);
   let fatal=null,done=0;const failed=[];
-  const save=()=>fs.writeFileSync(idx,JSON.stringify(db));
+  const put=(f,t)=>{fs.writeFileSync(f+'.tmp',t);fs.renameSync(f+'.tmp',f)},save=()=>put(idx,JSON.stringify(db));
   async function lane(g){ // starts are spaced to stay under 60 requests a minute, a few run together
     const gap=GAP??(CFG[g].gapMs||1100),jobs=[...todo[g]],live=new Set();
     for(const [id,text] of jobs){
       if(fatal)break;
       while(live.size>=4)await Promise.race(live);
-      const p=retry(()=>make(g,text,voiceOf(g),path.join(OUT,id+'.mp3'))).then(w=>{db[id]=w;if(++done%50===0){console.log(done+' lines done');save()}},
+      const p=retry(()=>make(g,text,voiceOf(g),path.join(OUT,id+'.mp3'))).then(w=>{db[id]=w;if(++done%25===0)save();if(done%50===0)console.log(new Date().toISOString().slice(11,16)+' '+done+' lines done')},
         e=>{if(e instanceof Fatal)fatal=fatal||e;else failed.push(g+': '+text+' ('+e.message+')')}).finally(()=>live.delete(p));
       live.add(p);await sleep(gap)}
     await Promise.all(live);
@@ -111,7 +112,7 @@ async function lessons(from,to){
   for(let n=1;n<=16;n++){ // one small list per lesson for the player
     const L=all.filter(l=>l.n===n),m={ko:{},km:{}};let miss=0;
     for(const l of L){const id=idOf(l.lang,l.text);if(db[id])m[l.lang][l.text]=[id,db[id]];else miss++}
-    if(miss<L.length)fs.writeFileSync(path.join(OUT,'lesson-'+n+'.json'),JSON.stringify(m));
+    if(miss<L.length)put(path.join(OUT,'lesson-'+n+'.json'),JSON.stringify(m));
     if(n>=from&&n<=to)console.log(`Lesson ${n}: ${L.length-miss} of ${L.length} lines ready`)}
   console.log(`Recorded now: ${done}. MiniMax characters: ${used.ko}. Kiri characters sent: ${used.km}.`);
   failed.slice(0,20).forEach(f=>console.log('Not recorded: '+f));
