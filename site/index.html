@@ -101,7 +101,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:14px}
 .view{display:flex;flex-direction:column;gap:14px}
 .view[hidden]{display:none}
 </style>
-<div id="soon" hidden><b>មេរៀនកម្រិត 4 កំពុងរៀបចំ</b><p>មេរៀនថ្មីៗនឹងមកដល់ឆាប់ៗនេះ។ ពេលនេះ អ្នកអាចរៀនកម្រិត 3 សិន។</p><button type="button" id="soonGo">រៀនកម្រិត 3</button></div>
+<div id="soon" hidden><b id="soonT"></b><p>មេរៀនថ្មីៗនឹងមកដល់ឆាប់ៗនេះ។ ពេលនេះ អ្នកអាចរៀនកម្រិត 3 សិន។</p><button type="button" id="soonGo">រៀនកម្រិត 3</button></div>
 <div class="tabs">
   <button id="tabL" type="button" aria-pressed="true">ស្ដាប់</button>
   <button id="tabQ" type="button" aria-pressed="false">តេស្ត</button>
@@ -202,9 +202,10 @@ header p{margin:2px 0 0;color:var(--muted);font-size:14px}
 #list li.head button,#list li.head button .n,#list li.head button .car{color:var(--ink)}
 #list li.head button{font-size:14px}
 #list li.head button .n{font-size:13px}
-.lvl{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;padding:4px;gap:4px;border:1px solid var(--edge);border-radius:999px}
-.lvl button{border:0;background:none;border-radius:999px;padding:8px 10px;font-size:16px;color:var(--muted)}
-.lvl button[aria-pressed="true"]{background:var(--soft);color:var(--ink);font-weight:600}
+.lvl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;border-bottom:1px solid var(--edge)}
+.lvl button{border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;border-radius:0;min-height:46px;padding:8px 2px;font-size:17px;color:var(--muted)}
+.lvl button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--logo);font-weight:600}
+.lvl+.lnav{margin-top:14px}
 main.soon .tabs,main.soon .view,main.soon #nav1{display:none}
 #soon{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:26px 18px;text-align:center}
 #soon[hidden]{display:none}
@@ -745,13 +746,13 @@ function loadLesson(i){
   if(!$('quizView').hidden)newQuiz();
 }
 const KH=n=>String(n);
-const lvOf=l=>l.n>100?Math.floor(l.n/100):3;const LEVELS=[3,4];let LV=3;
+const lvOf=l=>l.n>100?Math.floor(l.n/100):3;const LEVELS=[3,4,5];let LV=3;
 const lname=(l)=>'មេរៀន '+(l.n%100)+' · '+l.ko;
 function soon(on){document.querySelector('main').classList.toggle('soon',on);$('soon').hidden=!on}
 function pickLevel(v){
   const first=LESSONS.findIndex(l=>lvOf(l)===v);closeDD();
   if(first>=0){const k=S.last&&S.last[v];loadLesson(k!==undefined&&LESSONS[k]&&lvOf(LESSONS[k])===v?k:first);return}
-  if(playing)stop();LV=v;$('ltitle').lastChild.textContent='កម្រិត '+v;soon(true);renderLevels();
+  if(playing)stop();LV=v;$('soonT').textContent='មេរៀនកម្រិត '+v+' កំពុងរៀបចំ';$('ltitle').lastChild.textContent='កម្រិត '+v;soon(true);renderLevels();
 }
 function renderLevels(){const g=$('lvl');g.textContent='';LEVELS.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent='កម្រិត '+v;b.setAttribute('aria-pressed',v===LV);b.onclick=()=>{if(v!==LV)pickLevel(v)};g.appendChild(b)})}
 $('soonGo').onclick=()=>pickLevel(3);
