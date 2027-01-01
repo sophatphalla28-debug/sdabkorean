@@ -10,11 +10,11 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#16110c">
 <script>
-(()=>{const R=document.documentElement,Q=matchMedia('(prefers-color-scheme:dark)');let t=null;try{t=localStorage.getItem('sdabMode')}catch(e){}
-  if(t!=='dark'&&t!=='light')t=null;
-  const put=()=>{const m=t||(Q.matches?'dark':'light');R.dataset.theme=R.dataset.mode=m;document.querySelector('meta[name=theme-color]').content=m==='dark'?'#16110c':'#f4ead8';
+(()=>{const R=document.documentElement;let t=null;try{t=localStorage.getItem('sdabMode')}catch(e){}
+  if(t!=='light')t='dark';
+  const put=()=>{const m=t;R.dataset.theme=R.dataset.mode=m;document.querySelector('meta[name=theme-color]').content=m==='dark'?'#16110c':'#f4ead8';
     const b=document.getElementById('modeBtn');if(b){const x=m==='dark'?'ប្ដូរទៅពណ៌ថ្ងៃ':'ប្ដូរទៅពណ៌យប់';b.setAttribute('aria-label',x);b.title=x}};
-  put();Q.addEventListener('change',()=>{if(!t)put()});
+  put();
   document.addEventListener('DOMContentLoaded',()=>{put();document.getElementById('modeBtn').onclick=()=>{t=R.dataset.mode==='dark'?'light':'dark';try{localStorage.setItem('sdabMode',t)}catch(e){}put()}});
 })();
 </script>
@@ -61,6 +61,7 @@ header .logo{position:absolute;left:max(0px,calc(50% - 176px));top:22px;width:mi
 #modeBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #modeBtn .moon{fill:currentColor;stroke:none}
 :root:not([data-mode="dark"]) #modeBtn .sun,:root[data-mode="dark"] #modeBtn .moon{display:none}
+.now .tag{align-self:center}
 .now #ko:not(.long),.now #km:not(.long),.now #count{text-align:center}
 #msg{text-align:center}
 header .site{margin:0;font-size:14px;line-height:1.7;color:var(--ink)}
@@ -437,7 +438,7 @@ function show(){
   if(q!==ansFor){ansFor=q;ansOpen=false}
   const has=hasAns(q),hide=has&&!ansOpen;$('ansBtn').hidden=!has;$('ansBtn').setAttribute('aria-expanded',String(ansOpen));$('ansBtn').textContent=ansOpen?'លាក់ចម្លើយ':'👁 បង្ហាញចម្លើយ';
   $('tag').textContent=q.tag;koInto($('ko'),hide&&q.sec!=='x'?Object.assign({},q,{ko:q.ko.split('\n\n')[0]}):q);$('ko').classList.toggle('long',!!q.long);$('km').classList.toggle('long',!!q.long);if(hide&&q.sec==='x')$('km').textContent='';else kmInto($('km'),q);
-  $('count').textContent=(idx+1)+' / '+queue.length;
+  {const own=queue.filter(x=>x.sec===q.sec);$('count').textContent=(own.indexOf(q)+1)+' / '+own.length;}
   document.querySelectorAll('#list li.on').forEach(l=>l.classList.remove('on'));
   const li=document.querySelector('#list li[data-i="'+idx+'"]');if(li)li.classList.add('on');
 }
