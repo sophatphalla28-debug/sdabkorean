@@ -1,0 +1,8 @@
+# ស្តាប់កូរ៉េ · Sdab Korean
+
+Korean listening practice for Khmer speakers preparing for KIIP (사회통합프로그램) level 3.
+This is not an official KIIP website.
+
+- `site/` is the website.
+- `tools/record.mjs` records the audio. Run it from Actions > Record voice.
+- API keys live only in Settings > Secrets and variables > Actions. Never put a key in a file.
