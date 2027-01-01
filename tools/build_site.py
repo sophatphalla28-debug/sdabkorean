@@ -6,7 +6,7 @@ s=open(sys.argv[1],encoding='utf-8').read()
 def r(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:70]);s=s.replace(a,b)
-s,k=re.subn(r'<meta name="claude:search"[^>]*>\n?','<meta name="description" content="ស្តាប់កូរ៉េ៖ ស្ដាប់មេរៀនភាសាកូរ៉េជាភាសាខ្មែរ ត្រៀមប្រឡង KIIP (사회통합프로그램) កម្រិត ៣។ ពាក្យ វេយ្យាករណ៍ សន្ទនា រឿង និងតេស្ត។">\n<meta property="og:title" content="ស្តាប់កូរ៉េ · Sdab Korean">\n<meta property="og:description" content="ស្ដាប់មេរៀនភាសាកូរ៉េ ត្រៀមប្រឡង KIIP កម្រិត ៣ ជាភាសាខ្មែរ">\n<meta property="og:type" content="website">\n<meta name="theme-color" content="#17110d">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n',s);assert k==1
+s,k=re.subn(r'<meta name="claude:search"[^>]*>\n?','<meta name="description" content="ស្តាប់កូរ៉េ៖ ស្ដាប់មេរៀនភាសាកូរ៉េជាភាសាខ្មែរ ត្រៀមប្រឡង KIIP (사회통합프로그램) កម្រិត ៣។ ពាក្យ វេយ្យាករណ៍ សន្ទនា រឿង និងតេស្ត។">\n<meta property="og:title" content="ស្តាប់កូរ៉េ · Sdab Korean">\n<meta property="og:description" content="ស្ដាប់មេរៀនភាសាកូរ៉េ ត្រៀមប្រឡង KIIP កម្រិត ៣ ជាភាសាខ្មែរ">\n<meta property="og:type" content="website">\n<meta name="theme-color" content="#17110d">\n<meta property="og:image" content="https://sophatphalla28-debug.github.io/sdabkorean/share.png">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-180.png">\n<meta name="apple-mobile-web-app-title" content="ស្តាប់កូរ៉េ">\n',s);assert k==1
 r('<title>ស្តាប់កូរ៉េ</title>','<title>ស្តាប់កូរ៉េ · Sdab Korean</title>')
 SHIM=r'''<script>
 /* recorded audio files, with the same controls the player already uses */
@@ -86,6 +86,13 @@ s,k=re.subn(r'  <div class="row" id="voices">.*?</div>\n  <p id="vnote"[^\n]*\n'
 s,k=re.subn(r"\$\('voices'\)\.onclick=async.*?\n\n(?=/\* ---- quiz)",'\n',s,flags=re.S);assert k==1
 r("if(!playing&&$('quizView').hidden)speak([{text:'이 속도로 읽어요.',language:'ko',lang:'ko-KR',rate:S.rate}]).catch(()=>{})","")
 r("function oSay(t,el){if(playing)stop();","function oSay(t,el){if(playing)stop();AUD.unlock();")
+# the site's own logo, centred above the name
+s,k=re.subn(r'<svg class="towers".*?</svg>','',s,count=1,flags=re.S);assert k==1
+r('<div class="hspace" aria-hidden="true"></div>','')
+r('<h1>ស្តាប់កូរ៉េ</h1>','<img class="logo" src="logo.svg" width="92" height="98" alt="">\n  <h1>ស្តាប់កូរ៉េ</h1>')
+r('header .site{','header .logo{display:block;width:92px;height:auto;margin:14px auto 8px}\nheader .site{')
+r('font-size:32px;margin:0;padding-top:8px;','font-size:32px;margin:0;padding-top:2px;')
+r("artist:'ស្តាប់កូរ៉េ · '+lname(L)","artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}],artist:'ស្តាប់កូរ៉េ · '+lname(L)")
 assert 'Claude' not in re.sub(r'/\*.*?\*/','',s),[m.group(0) for m in re.finditer('.{30}Claude.{30}',s)]
 (root/'site/index.html').write_text(s,encoding='utf-8')
 print('site/index.html',len(s))
