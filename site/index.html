@@ -262,7 +262,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:14px}
 /* recorded audio files, with the same controls the player already uses */
 const AUD=(()=>{
   const A=new Audio();A.preload='auto';
-  let line=()=>{},posf=()=>{},my=0,active=false,warm=false,cur=null;const maps={};
+  let line=()=>{},posf=()=>{},my=0,active=false,warm=false,cur=null,speed=1;const maps={};
   const SIL={300:'silence-300.mp3',1500:'silence-1500.mp3',4000:'silence-4000.mp3',5000:'silence-5000.mp3'};
   const load=n=>maps[n]||(maps[n]=fetch('audio/lesson-'+n+'.json',{cache:'no-cache'}).then(r=>{if(r.status===404)return null;if(!r.ok)throw 0;return r.json()}).catch(()=>{delete maps[n];return undefined}));
   A.addEventListener('timeupdate',()=>{if(active)posf({ms:A.currentTime*1000})});
@@ -276,7 +276,7 @@ const AUD=(()=>{
   const halt=()=>{my++;active=false;const c=cur;cur=null;if(c)c();A.pause()};
   return {
     onLine(f){line=f},onPosition(f){posf=f},onState(){},
-    setRate(r){A.defaultPlaybackRate=r;if(active)A.playbackRate=r},
+    setRate(r){speed=r;if(active){A.defaultPlaybackRate=r;A.playbackRate=r}},
     time:()=>A.currentTime*1000,
     unlock(){if(warm)return;warm=true;A.src=SIL[300];A.play().catch(()=>{warm=false})},
     async stop(){halt()},
@@ -288,12 +288,12 @@ const AUD=(()=>{
       if(!m)throw {code:'upstream_error'};
       const f=lines.map(l=>{const t=m[l.language]&&m[l.language][l.text.trim()];return t?{url:'audio/'+t[0]+'.mp3',w:t[1]}:null});
       if(!f.some(Boolean))throw {code:'not_recorded'};
-      active=true;
+      active=true;speed=(opt&&opt.rate)||1;
       try{for(let i=0;i<lines.length;i++){
         if(!f[i])continue;
         for(let k=i+1;k<=i+2;k++)if(f[k])fetch(f[k].url).catch(()=>{});
         lines[i].times=f[i].w;line({line:i,id:lines[i].id,times:f[i].w});
-        await play(f[i].url,(opt&&opt.rate)||1);
+        await play(f[i].url,speed);
         if(n!==my)throw {code:'stopped',reason:'replaced'};
       }}finally{if(n===my)active=false}
       return {};
