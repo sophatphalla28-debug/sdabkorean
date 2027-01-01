@@ -1,7 +1,7 @@
 {
   "ko": {"model": "speech-2.8-hd", "voice": "Korean_approachable_girl_vv1", "speed": 1, "gapMs": 1100,
          "candidates": ["Korean_CalmLady", "Korean_GentleWoman", "Korean_SoothingLady", "Korean_ThoughtfulWoman"]},
-  "km": {"model": "kiritts", "voice": "Sota", "gapMs": 800},
+  "km": {"model": "kiritts", "voice": "Sota", "gapMs": 1400},
   "sample": {
     "ko": "안녕하세요. 저는 소카예요. 한국 회사에서 일한 지 이 년이 됐어요. 부엌 창문으로 강이 보여요. 이 버스가 시청까지 가는지 아세요?",
     "km": "ខ្ញុំរស់នៅបន្ទប់តែមួយតូច។ អ្នកជិតខាងបានចែកផ្លែឈើឱ្យខ្ញុំ។ ពីបង្អួចផ្ទះបាយ មើលឃើញទន្លេ។"

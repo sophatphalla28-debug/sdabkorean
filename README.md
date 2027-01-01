@@ -4,5 +4,5 @@ Korean listening practice for Khmer speakers preparing for KIIP (사회통합프
 This is not an official KIIP website.
 
 - `site/` is the website.
-- `tools/record.mjs` records the audio. Run it from Actions > Record voice.
+- `tools/run.sh` records the audio and saves it every few minutes. Run it from Actions > Record voice (safe).
 - API keys live only in Settings > Secrets and variables > Actions. Never put a key in a file.
