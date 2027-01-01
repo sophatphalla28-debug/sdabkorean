@@ -93,6 +93,39 @@ r('<h1>ស្តាប់កូរ៉េ</h1>','<img class="logo" src="logo.svg"
 r('header .site{','header .hrow{position:relative}\nheader .logo{position:absolute;left:max(0px,calc(50% - 176px));top:22px;width:min(82px,21vw);height:auto}\nheader .site{')
 r('font-size:32px;margin:0;padding-top:8px;','font-size:32px;margin:0;padding-top:8px;')
 r("artist:'ស្តាប់កូរ៉េ · '+lname(L)","artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}],artist:'ស្តាប់កូរ៉េ · '+lname(L)")
+# 2027-01-02: new name, day/night button, centred texts, no lesson title in the header
+r('<title>ស្តាប់កូរ៉េ · Sdab Korean</title>','<title>sdabkorean</title>')
+r('content="ស្តាប់កូរ៉េ · Sdab Korean"','content="sdabkorean"')
+r('content="ស្តាប់កូរ៉េ៖ ','content="sdabkorean៖ ')
+r('name="apple-mobile-web-app-title" content="ស្តាប់កូរ៉េ"','name="apple-mobile-web-app-title" content="sdabkorean"')
+r("artist:'ស្តាប់កូរ៉េ · '+lname(L)","artist:'sdabkorean · '+lname(L)")
+r('<img class="logo" src="logo.svg" width="92" height="98" alt="">\n  <h1>ស្តាប់កូរ៉េ</h1>',"""<span class="logo" aria-hidden="true"></span>
+  <button id="modeBtn" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100L7 17M17 7l2.100-2.100"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+  <h1>sdabkorean</h1>""")
+s,k=re.subn(r'  <p id="lsub">.*?</p>\n','',s);assert k==1
+s,k=re.subn(r"  \$\('lsub'\)\.innerHTML='';[^\n]*\n",'',s);assert k==1
+s,k=re.subn(r'#lsub[^\n]*\n','',s);assert k==3,k
+r('width:min(82px,21vw);height:auto}',"""width:min(82px,21vw);aspect-ratio:506/544;background:var(--accent);-webkit-mask:url(logo.svg) center/contain no-repeat;mask:url(logo.svg) center/contain no-repeat}
+#modeBtn{position:absolute;right:max(0px,calc(50% - 176px));top:14px;width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid var(--edge);border-radius:50%;background:var(--card);color:var(--accent);cursor:pointer}
+#modeBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#modeBtn .moon{fill:currentColor;stroke:none}
+:root:not([data-mode="dark"]) #modeBtn .sun,:root[data-mode="dark"] #modeBtn .moon{display:none}
+.now #ko:not(.long),.now #km:not(.long),.now #count{text-align:center}
+#msg{text-align:center}""")
+r('header h1{font-size:32px;','header h1{font-size:clamp(23px,7.4vw,31px);')
+r(':root[data-skin] header h1,:root[data-skin] .tabs button{font-family:var(--kmt);font-weight:400;letter-spacing:.01em}',':root[data-skin] .tabs button{font-family:var(--kmt);font-weight:400;letter-spacing:.01em}\n:root[data-skin] header h1{font-weight:700;letter-spacing:-.01em}')
+r('header .site{margin:0;font-size:14px;line-height:1.7;opacity:.85}','header .site{margin:0;font-size:14px;line-height:1.7;color:var(--ink)}')
+# day or night: the choice is kept on this phone; before the first tap it follows the phone
+r('<meta name="theme-color" content="#17110d">','''<meta name="theme-color" content="#16110c">
+<script>
+(()=>{const R=document.documentElement,Q=matchMedia('(prefers-color-scheme:dark)');let t=null;try{t=localStorage.getItem('sdabMode')}catch(e){}
+  if(t!=='dark'&&t!=='light')t=null;
+  const put=()=>{const m=t||(Q.matches?'dark':'light');R.dataset.theme=R.dataset.mode=m;document.querySelector('meta[name=theme-color]').content=m==='dark'?'#16110c':'#f4ead8';
+    const b=document.getElementById('modeBtn');if(b){const x=m==='dark'?'ប្ដូរទៅពណ៌ថ្ងៃ':'ប្ដូរទៅពណ៌យប់';b.setAttribute('aria-label',x);b.title=x}};
+  put();Q.addEventListener('change',()=>{if(!t)put()});
+  document.addEventListener('DOMContentLoaded',()=>{put();document.getElementById('modeBtn').onclick=()=>{t=R.dataset.mode==='dark'?'light':'dark';try{localStorage.setItem('sdabMode',t)}catch(e){}put()}});
+})();
+</script>''')
 assert 'Claude' not in re.sub(r'/\*.*?\*/','',s),[m.group(0) for m in re.finditer('.{30}Claude.{30}',s)]
 (root/'site/index.html').write_text(s,encoding='utf-8')
 print('site/index.html',len(s))
