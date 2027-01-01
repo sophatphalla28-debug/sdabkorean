@@ -141,14 +141,14 @@ css+='#list li.head button,#list li.head button .n,#list li.head button .car{col
 j=s.index('</style>',s.rindex('#list li.head button .n{'));s=s[:j]+css+s[j:]
 r('<meta name="theme-color" content="#16110c">','<meta name="theme-color" content="%s">'%P['n']['bg'])
 r("m==='dark'?'#16110c':'#f4ead8'","m==='dark'?'%s':'%s'"%(P['n']['bg'],P['d']['bg']))
-# level 3 / level 4. Level 3 lessons have n 1-16, level 4 lessons get n 401-416 (also used for their sound files)
+# levels 3, 4 and 5. Level 3 lessons have n 1-16, level 4 gets n 401-416 and level 5 n 501 and up (also used for their sound files)
 r("""  <div class="lnav" id="nav1">""","""  <div class="lvl" id="lvl" role="group" aria-label="កម្រិត"></div>
   <div class="lnav" id="nav1">""")
 r("""<div class="tabs">
-  <button id="tabL\"""","""<div id="soon" hidden><b>មេរៀនកម្រិត 4 កំពុងរៀបចំ</b><p>មេរៀនថ្មីៗនឹងមកដល់ឆាប់ៗនេះ។ ពេលនេះ អ្នកអាចរៀនកម្រិត 3 សិន។</p><button type="button" id="soonGo">រៀនកម្រិត 3</button></div>
+  <button id="tabL\"""","""<div id="soon" hidden><b id="soonT"></b><p>មេរៀនថ្មីៗនឹងមកដល់ឆាប់ៗនេះ។ ពេលនេះ អ្នកអាចរៀនកម្រិត 3 សិន។</p><button type="button" id="soonGo">រៀនកម្រិត 3</button></div>
 <div class="tabs">
   <button id="tabL\"""")
-r("const KH=n=>String(n).replace(/\\d/g,d=>'០១២៣៤៥៦៧៨៩'[d]);","const KH=n=>String(n);\nconst lvOf=l=>l.n>100?Math.floor(l.n/100):3;const LEVELS=[3,4];let LV=3;")
+r("const KH=n=>String(n).replace(/\\d/g,d=>'០១២៣៤៥៦៧៨៩'[d]);","const KH=n=>String(n);\nconst lvOf=l=>l.n>100?Math.floor(l.n/100):3;const LEVELS=[3,4,5];let LV=3;")
 r("const lname=(l)=>'មេរៀន '+KH(l.n)+","const lname=(l)=>'មេរៀន '+(l.n%100)+")
 r("  $('ltitle').lastChild.textContent='កម្រិត ៣ · មេរៀន '+KH(L.n);\n","  LV=S.lv=lvOf(L);S.last=S.last||{};S.last[LV]=i;save();soon(false);\n  $('ltitle').lastChild.textContent='កម្រិត '+LV+' · មេរៀន '+(L.n%100);\n")
 r("  LESSONS.forEach((l,i)=>{const b=document.createElement('button');","  LESSONS.forEach((l,i)=>{if(lvOf(l)!==LV)return;const b=document.createElement('button');")
@@ -156,16 +156,17 @@ r("function renderNav(){\n","""function soon(on){document.querySelector('main').
 function pickLevel(v){
   const first=LESSONS.findIndex(l=>lvOf(l)===v);closeDD();
   if(first>=0){const k=S.last&&S.last[v];loadLesson(k!==undefined&&LESSONS[k]&&lvOf(LESSONS[k])===v?k:first);return}
-  if(playing)stop();LV=v;$('ltitle').lastChild.textContent='កម្រិត '+v;soon(true);renderLevels();
+  if(playing)stop();LV=v;$('soonT').textContent='មេរៀនកម្រិត '+v+' កំពុងរៀបចំ';$('ltitle').lastChild.textContent='កម្រិត '+v;soon(true);renderLevels();
 }
 function renderLevels(){const g=$('lvl');g.textContent='';LEVELS.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent='កម្រិត '+v;b.setAttribute('aria-pressed',v===LV);b.onclick=()=>{if(v!==LV)pickLevel(v)};g.appendChild(b)})}
 $('soonGo').onclick=()=>pickLevel(3);
 function renderNav(){
   renderLevels();
 """)
-css=""".lvl{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;padding:4px;gap:4px;border:1px solid var(--edge);border-radius:999px}
-.lvl button{border:0;background:none;border-radius:999px;padding:8px 10px;font-size:16px;color:var(--muted)}
-.lvl button[aria-pressed="true"]{background:var(--soft);color:var(--ink);font-weight:600}
+css=""".lvl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;border-bottom:1px solid var(--edge)}
+.lvl button{border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;border-radius:0;min-height:46px;padding:8px 2px;font-size:17px;color:var(--muted)}
+.lvl button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--logo);font-weight:600}
+.lvl+.lnav{margin-top:14px}
 main.soon .tabs,main.soon .view,main.soon #nav1{display:none}
 #soon{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:26px 18px;text-align:center}
 #soon[hidden]{display:none}
