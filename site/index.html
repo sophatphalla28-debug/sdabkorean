@@ -102,6 +102,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:14px}
   <span class="tag" id="tag">ពាក្យ</span>
   <p id="ko" lang="ko">출근하다</p>
   <p id="km">ទៅធ្វើការ</p>
+  <button id="ansBtn" type="button" aria-expanded="false" hidden>👁 បង្ហាញចម្លើយ</button>
   <span id="count">1 / 37</span>
 </section>
 
@@ -165,6 +166,9 @@ header p{margin:2px 0 0;color:var(--muted);font-size:14px}
 #list .m{font-size:14px;color:var(--muted);display:block}
 #list li.on button{background:var(--soft)}
 #list li.head{padding:0;background:var(--bg)}
+#ansBtn{display:block;margin:12px 0 4px;padding:11px 18px;border:1px solid var(--accent);border-radius:999px;background:transparent;color:var(--accent);font:600 15px/1.5 var(--km)}
+#ansBtn[hidden]{display:none}
+#ansBtn[aria-expanded="true"]{border-color:var(--line);color:var(--muted)}
 #list li.th{padding:9px 14px 7px;font-size:14px;font-weight:600;color:var(--blue);background:var(--bg)}
 #list li.head button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:11px 14px;font-size:13px;font-weight:600;color:var(--accent);background:var(--bg);border:0;text-align:left;gap:10px}
 #list li.head button .car{color:var(--accent);transition:transform .2s;font-size:11px}
@@ -338,7 +342,7 @@ function loadLessonData(i){
     DATA.push({sec:'c',tag:'문화와 정보',ko:c.title,km:c.km,say:c.title});
     c.lines.forEach(l=>DATA.push({sec:'c',tag:'문화와 정보',ko:l[0],km:l[1],say:l[0]}));
     c.qs.forEach((o,n)=>DATA.push({sec:'c',tag:'질문',long:true,short:(n+1)+') '+o.q,ko:(n+1)+') '+o.q+'\n\n'+o.a,km:o.km,say:o.q,
-      segs:()=>[[Ks(o.q,o.q)].concat(S.km?[Object.assign(KM_(o.km),{show:o.km,el:'km'})]:[]),5000,sents(o.a).map(t=>Ks(t,t))]}));}
+      segs:()=>[[Ks(o.q,o.q)].concat(S.km?[Object.assign(KM_(o.km),{show:o.km,el:'km'})]:[]),5000,sents(o.a).map(t=>Object.assign(Ks(t,t),{ans:true}))]}));}
 }
 
 const $=id=>document.getElementById(id);
@@ -402,14 +406,17 @@ function build(){
   });
   show();
 }
-let shownSec=null;
+let shownSec=null,ansOpen=false,ansFor=null;
 function media(){const m=navigator.mediaSession,q=queue[idx];if(!m||!q)return;
   try{m.metadata=new MediaMetadata({title:(q.short||q.ko).slice(0,80),artist:'ស្តាប់កូរ៉េ · '+lname(L)});m.playbackState=playing?'playing':'paused'}catch(e){}}
 try{const m=navigator.mediaSession;if(m){m.setActionHandler('play',()=>{if(!playing)start()});m.setActionHandler('pause',()=>{if(playing)stop()});m.setActionHandler('nexttrack',()=>jump(idx+1));m.setActionHandler('previoustrack',()=>jump(idx-1))}}catch(e){}
+const hasAns=q=>!!q.long&&(q.sec==='x'||q.ko.includes('\n\n'));
 function show(){
   const q=queue[idx];if(playing)media();
   if(q&&q.sec!==shownSec){shownSec=q.sec;if(playing&&!S.open[q.sec]){S.open[q.sec]=true;save();build();return}}
-  $('tag').textContent=q.tag;koInto($('ko'),q);$('ko').classList.toggle('long',!!q.long);$('km').classList.toggle('long',!!q.long);kmInto($('km'),q);
+  if(q!==ansFor){ansFor=q;ansOpen=false}
+  const has=hasAns(q),hide=has&&!ansOpen;$('ansBtn').hidden=!has;$('ansBtn').setAttribute('aria-expanded',String(ansOpen));$('ansBtn').textContent=ansOpen?'លាក់ចម្លើយ':'👁 បង្ហាញចម្លើយ';
+  $('tag').textContent=q.tag;koInto($('ko'),hide&&q.sec!=='x'?Object.assign({},q,{ko:q.ko.split('\n\n')[0]}):q);$('ko').classList.toggle('long',!!q.long);$('km').classList.toggle('long',!!q.long);if(hide&&q.sec==='x')$('km').textContent='';else kmInto($('km'),q);
   $('count').textContent=(idx+1)+' / '+queue.length;
   document.querySelectorAll('#list li.on').forEach(l=>l.classList.remove('on'));
   const li=document.querySelector('#list li[data-i="'+idx+'"]');if(li)li.classList.add('on');
@@ -458,6 +465,7 @@ function lineEnd(done){
 function lineStart(l){
   if(HL.l)lineEnd(true);
   if(!l||!l.show)return;
+  if(l.ans&&!ansOpen){HL.l=l;return}
   const el=$(l.el||'ko');if(!el||el.hidden)return;
   const at=el.textContent.indexOf(l.show);if(at<0){el.classList.add('reading-fb');HL.l=l;return}
   HL={l,start:performance.now(),pos:null,posAt:0,words:[],at,el,last:-1,bnd:false,pre:0,total:1};
@@ -605,6 +613,7 @@ function jump(i){idx=(i+queue.length)%queue.length;show();if(playing){token++;qu
 
 $('play').onclick=()=>{AUD.unlock();playing?stop():start()};
 $('phoneGo').onclick=()=>{unlockPhone();start(true)};
+$('ansBtn').onclick=()=>{ansOpen=!ansOpen;const l=HL.l;lineEnd(false);show();if(l)lineStart(l)};
 $('next').onclick=()=>jump(idx+1);
 $('prev').onclick=()=>jump(idx-1);
 $('secs').onclick=e=>{const s=e.target.dataset.sec;if(!s)return;S.secs[s]=!S.secs[s];build();chips();save();if(playing){token++;quiet();run()}};
@@ -677,6 +686,7 @@ EXAM.forEach(q=>{
       if(q.u)intro.push(Ks('밑줄 친 부분은 '+q.u+'입니다.',q.u));
       const ans=[Ks('정답은 '+(q.a+1)+'번, '+opt(q.opts[q.a])+'입니다.',q.opts[q.a])];
       if(S.km)ans.push(Object.assign(KM_(ansKm),{show:ansKm,el:'km'}));
+      ans.forEach(l=>{l.ans=true});
       return [intro,q.opts.map((o,i)=>Ks((i+1)+'번, '+opt(o),o)),4000,ans];
     }});
 });
@@ -686,7 +696,7 @@ DATA.push({sec:'o',tag:'구술시험',long:true,short:'※ 다음 글을 소리 
 ORAL.forEach((o,n)=>{
   DATA.push({sec:'o',tag:'구술시험',long:true,short:(n+1)+'. '+o.q,
     ko:(n+1)+'. '+o.q+'\n\n'+o.a,km:o.km,say:o.q,
-    segs:()=>[[Ks(o.q,o.q)].concat(S.km?[Object.assign(KM_(o.km),{show:o.km,el:'km'})]:[]),5000,sents(o.a).map(t=>Ks(t,t))]});
+    segs:()=>[[Ks(o.q,o.q)].concat(S.km?[Object.assign(KM_(o.km),{show:o.km,el:'km'})]:[]),5000,sents(o.a).map(t=>Object.assign(Ks(t,t),{ans:true}))]});
 });
 }
 function loadLesson(i){
