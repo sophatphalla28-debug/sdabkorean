@@ -16,5 +16,5 @@ for c in pl:
     d+='Z'
 (site/'logo.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}"><path fill="#f0b43c" fill-rule="evenodd" d="{d}"/></svg>\n')
 m=(512-W*.8)/2,(512-H*.8)/2
-(site/'icon.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="104" fill="#17110d"/><g transform="translate({m[0]:.1f} {m[1]:.1f}) scale(.8)"><path fill="#f0b43c" fill-rule="evenodd" d="{d}"/></g></svg>\n')
+(site/'icon.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="104" fill="#0b1526"/><g transform="translate({m[0]:.1f} {m[1]:.1f}) scale(.8)"><path fill="#f0b43c" fill-rule="evenodd" d="{d}"/></g></svg>\n')
 print(len(d),round(W),round(H))

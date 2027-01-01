@@ -94,14 +94,14 @@ r('header .site{','header .hrow{position:relative}\nheader .logo{position:absolu
 r('font-size:32px;margin:0;padding-top:8px;','font-size:32px;margin:0;padding-top:8px;')
 r("artist:'ស្តាប់កូរ៉េ · '+lname(L)","artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}],artist:'ស្តាប់កូរ៉េ · '+lname(L)")
 # 2027-01-02: new name, day/night button, centred texts, no lesson title in the header
-r('<title>ស្តាប់កូរ៉េ · Sdab Korean</title>','<title>sdabkorean</title>')
-r('content="ស្តាប់កូរ៉េ · Sdab Korean"','content="sdabkorean"')
-r('content="ស្តាប់កូរ៉េ៖ ','content="sdabkorean៖ ')
-r('name="apple-mobile-web-app-title" content="ស្តាប់កូរ៉េ"','name="apple-mobile-web-app-title" content="sdabkorean"')
-r("artist:'ស្តាប់កូរ៉េ · '+lname(L)","artist:'sdabkorean · '+lname(L)")
+r('<title>ស្តាប់កូរ៉េ · Sdab Korean</title>','<title>SdabKorean</title>')
+r('content="ស្តាប់កូរ៉េ · Sdab Korean"','content="SdabKorean"')
+r('content="ស្តាប់កូរ៉េ៖ ','content="SdabKorean៖ ')
+r('name="apple-mobile-web-app-title" content="ស្តាប់កូរ៉េ"','name="apple-mobile-web-app-title" content="SdabKorean"')
+r("artist:'ស្តាប់កូរ៉េ · '+lname(L)","artist:'SdabKorean · '+lname(L)")
 r('<img class="logo" src="logo.svg" width="92" height="98" alt="">\n  <h1>ស្តាប់កូរ៉េ</h1>',"""<span class="logo" aria-hidden="true"></span>
   <button id="modeBtn" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100L7 17M17 7l2.100-2.100"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
-  <h1>sdabkorean</h1>""")
+  <h1>SdabKorean</h1>""")
 s,k=re.subn(r'  <p id="lsub">.*?</p>\n','',s);assert k==1
 s,k=re.subn(r"  \$\('lsub'\)\.innerHTML='';[^\n]*\n",'',s);assert k==1
 s,k=re.subn(r'#lsub[^\n]*\n','',s);assert k==3,k
@@ -129,6 +129,17 @@ r('<meta name="theme-color" content="#17110d">','''<meta name="theme-color" cont
 </script>''')
 # the number counts inside its own section, like the list below
 s,k=re.subn(r"\$\('count'\)\.textContent=[^;]*;","{const own=queue.filter(x=>x.sec===q.sec);$('count').textContent=(own.indexOf(q)+1)+' / '+own.length;}",s);assert k==1,k
+# the chosen color theme (number 1, blue), night and day
+import sys as _s;_s.path.insert(0,str(root/'tools'))
+from themes import P
+css=''
+for k,t in (('1n','dark'),('1d','light')):
+    v=P[k];css+=':root[data-skin="angkor"][data-mode="%s"][data-theme="%s"]{--bg:%s;--card:%s;--ink:%s;--muted:%s;--line:%s;--accent:%s;--accent-ink:%s;--soft:%s;--blue:%s;--edge:%s;--hl:%s;--logo:%s}\n'%(t,t,*[v[x] for x in('bg','card','ink','muted','line','accent','ai','soft','blue','edge','hl','logo')])
+r('.hl{color:#e5484d}','.hl{color:var(--hl,#e5484d)}')
+r('background:var(--accent);-webkit-mask:url(logo.svg)','background:var(--logo,var(--accent));-webkit-mask:url(logo.svg)')
+j=s.index('</style>',s.index('#modeBtn{'));s=s[:j]+css+s[j:]
+r('<meta name="theme-color" content="#16110c">','<meta name="theme-color" content="%s">'%P['1n']['bg'])
+r("m==='dark'?'#16110c':'#f4ead8'","m==='dark'?'%s':'%s'"%(P['1n']['bg'],P['1d']['bg']))
 assert 'Claude' not in re.sub(r'/\*.*?\*/','',s),[m.group(0) for m in re.finditer('.{30}Claude.{30}',s)]
 (root/'site/index.html').write_text(s,encoding='utf-8')
 print('site/index.html',len(s))
