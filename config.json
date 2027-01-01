@@ -1,5 +1,5 @@
 {
-  "ko": {"model": "speech-2.8-hd", "voice": "", "speed": 1, "gapMs": 1100,
+  "ko": {"model": "speech-2.8-hd", "voice": "Korean_approachable_girl_vv1", "speed": 1, "gapMs": 1100,
          "candidates": ["Korean_CalmLady", "Korean_GentleWoman", "Korean_SoothingLady", "Korean_ThoughtfulWoman"]},
   "km": {"model": "kiritts", "voice": "Sota", "gapMs": 800},
   "sample": {
