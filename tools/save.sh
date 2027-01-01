@@ -12,7 +12,7 @@ for i in $(seq 1 15); do
   # the lists first, then the sound files, so a list never names a file that is not there
   mkdir -p "$W/site/audio"
   find "$ROOT/site/audio" -maxdepth 1 -name '*.json' -exec cp {} "$W/site/audio/" \;
-  find "$ROOT/site/audio" -maxdepth 1 -name '*.mp3' -exec cp -u {} "$W/site/audio/" \;
+  find "$ROOT/site/audio" -maxdepth 1 -name '*.mp3' -exec cp {} "$W/site/audio/" \;
   [ -d "$ROOT/site/samples" ] && cp -r "$ROOT/site/samples" "$W/site/"
   git -C "$W" add -A site
   git -C "$W" diff --cached --quiet && { echo "Nothing new to save."; exit 0; }
