@@ -3,27 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sdabkorean</title>
-<meta name="description" content="sdabkorean៖ ស្ដាប់មេរៀនភាសាកូរ៉េជាភាសាខ្មែរ ត្រៀមប្រឡង KIIP (사회통합프로그램) កម្រិត ៣។ ពាក្យ វេយ្យាករណ៍ សន្ទនា រឿង និងតេស្ត។">
-<meta property="og:title" content="sdabkorean">
+<title>SdabKorean</title>
+<meta name="description" content="SdabKorean៖ ស្ដាប់មេរៀនភាសាកូរ៉េជាភាសាខ្មែរ ត្រៀមប្រឡង KIIP (사회통합프로그램) កម្រិត ៣។ ពាក្យ វេយ្យាករណ៍ សន្ទនា រឿង និងតេស្ត។">
+<meta property="og:title" content="SdabKorean">
 <meta property="og:description" content="ស្ដាប់មេរៀនភាសាកូរ៉េ ត្រៀមប្រឡង KIIP កម្រិត ៣ ជាភាសាខ្មែរ">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#16110c">
+<meta name="theme-color" content="#0b1526">
 <script>
 (()=>{const R=document.documentElement;let t=null;try{t=localStorage.getItem('sdabMode')}catch(e){}
   if(t!=='light')t='dark';
-  const put=()=>{const m=t;R.dataset.theme=R.dataset.mode=m;document.querySelector('meta[name=theme-color]').content=m==='dark'?'#16110c':'#f4ead8';
+  const put=()=>{const m=t;R.dataset.theme=R.dataset.mode=m;document.querySelector('meta[name=theme-color]').content=m==='dark'?'#0b1526':'#edf3fc';
     const b=document.getElementById('modeBtn');if(b){const x=m==='dark'?'ប្ដូរទៅពណ៌ថ្ងៃ':'ប្ដូរទៅពណ៌យប់';b.setAttribute('aria-label',x);b.title=x}};
   put();
-  const test=new URLSearchParams(location.search).get('test');if(test)R.dataset.try=/^[123]$/.test(test)?test:'1';
-  document.addEventListener('DOMContentLoaded',()=>{if(test){const b=document.createElement('div');b.id='tryBar';['1','2','3'].forEach(n=>{const x=document.createElement('button');x.type='button';x.textContent=n;x.setAttribute('aria-label','Color '+n);x.setAttribute('aria-pressed',R.dataset.try===n);x.onclick=()=>{R.dataset.try=n;[...b.children].forEach(c=>c.setAttribute('aria-pressed',c===x))};b.append(x)});document.body.append(b);document.body.style.paddingBottom='90px'}
-    put();document.getElementById('modeBtn').onclick=()=>{t=R.dataset.mode==='dark'?'light':'dark';try{localStorage.setItem('sdabMode',t)}catch(e){}put()}});
+  document.addEventListener('DOMContentLoaded',()=>{put();document.getElementById('modeBtn').onclick=()=>{t=R.dataset.mode==='dark'?'light':'dark';try{localStorage.setItem('sdabMode',t)}catch(e){}put()}});
 })();
 </script>
 <meta property="og:image" content="https://sophatphalla28-debug.github.io/sdabkorean/share.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-title" content="sdabkorean">
+<meta name="apple-mobile-web-app-title" content="SdabKorean">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+Khmer:wght@400;600&family=Moul&family=Battambang:wght@400;700&display=swap">
 <style>
 :root{ /* layout: one column, big now-playing card on top, controls, then the playlist */
@@ -80,22 +78,15 @@ header p{margin:2px 0 0;color:var(--muted);font-size:14px}
 #ddList{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-height:60vh;overflow:auto;padding:4px}
 #ddList button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:10px 12px;font-size:15px}
 #ddList button[aria-current="true"]{background:var(--soft);color:var(--accent);font-weight:600}
-:root[data-skin="angkor"][data-try="1"][data-theme="dark"]{--bg:#0b1526;--card:#14233b;--ink:#f6f9ff;--muted:#bccae2;--line:#2b4063;--accent:#f5c451;--accent-ink:#1f1700;--soft:#23385a;--blue:#82c4ff;--edge:#4f6fa3;--hl:#ff8a8d;--logo:#f5c451}
-:root[data-skin="angkor"][data-try="1"][data-theme="light"]{--bg:#edf3fc;--card:#ffffff;--ink:#10213b;--muted:#465a7a;--line:#cbd9ee;--accent:#1a4c9c;--accent-ink:#ffffff;--soft:#dbe7fa;--blue:#1858c9;--edge:#8fabd6;--hl:#c2262c;--logo:#1a4c9c}
-:root[data-skin="angkor"][data-try="2"][data-theme="dark"]{--bg:#0b1a14;--card:#13291f;--ink:#f3faf5;--muted:#b9d0c3;--line:#28483a;--accent:#62dba6;--accent-ink:#04241a;--soft:#1d3e2f;--blue:#8ac2ff;--edge:#3f7d61;--hl:#ff8a8d;--logo:#f0bd4f}
-:root[data-skin="angkor"][data-try="2"][data-theme="light"]{--bg:#ecf6f0;--card:#ffffff;--ink:#0f281d;--muted:#436153;--line:#c8dfd2;--accent:#0b6b45;--accent-ink:#ffffff;--soft:#d6eee1;--blue:#1858c9;--edge:#86b79f;--hl:#c2262c;--logo:#0b6b45}
-:root[data-skin="angkor"][data-try="3"][data-theme="dark"]{--bg:#171029;--card:#241a3d;--ink:#faf7ff;--muted:#cdc1e6;--line:#3f3163;--accent:#cfaeff;--accent-ink:#1f0f3d;--soft:#37295b;--blue:#8ac2ff;--edge:#7459a8;--hl:#ff8f9a;--logo:#f0bd4f}
-:root[data-skin="angkor"][data-try="3"][data-theme="light"]{--bg:#f5f0fc;--card:#ffffff;--ink:#22153d;--muted:#5d4d7c;--line:#dccff0;--accent:#5f34a8;--accent-ink:#ffffff;--soft:#e9ddfa;--blue:#1858c9;--edge:#b199da;--hl:#c2262c;--logo:#5f34a8}
-#tryBar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);z-index:50;display:flex;gap:8px;padding:8px;border:1px solid var(--edge);border-radius:999px;background:var(--card);box-shadow:0 6px 24px rgba(0,0,0,.45)}
-#tryBar button{width:52px;height:46px;border:1px solid var(--edge);border-radius:999px;background:transparent;color:var(--ink);font:700 18px/1 var(--km)}
-#tryBar button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+:root[data-skin="angkor"][data-mode="dark"][data-theme="dark"]{--bg:#0b1526;--card:#14233b;--ink:#f6f9ff;--muted:#bccae2;--line:#2b4063;--accent:#f5c451;--accent-ink:#1f1700;--soft:#23385a;--blue:#82c4ff;--edge:#4f6fa3;--hl:#ff8a8d;--logo:#f5c451}
+:root[data-skin="angkor"][data-mode="light"][data-theme="light"]{--bg:#edf3fc;--card:#ffffff;--ink:#10213b;--muted:#465a7a;--line:#cbd9ee;--accent:#1a4c9c;--accent-ink:#ffffff;--soft:#dbe7fa;--blue:#1858c9;--edge:#8fabd6;--hl:#c2262c;--logo:#1a4c9c}
 </style>
 <header>
   <div class="kbach" aria-hidden="true"></div>
   <div class="hrow"><div class="htxt">
   <span class="logo" aria-hidden="true"></span>
   <button id="modeBtn" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100L7 17M17 7l2.100-2.100"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
-  <h1>sdabkorean</h1>
+  <h1>SdabKorean</h1>
   <p id="ltitle" class="site">ត្រៀមប្រឡង KIIP<br>사회통합프로그램<br>កម្រិត ៣ · មេរៀន ១</p>
   </div></div>
   <div class="lnav" id="nav1">
@@ -440,7 +431,7 @@ function build(){
 }
 let shownSec=null,ansOpen=false,ansFor=null;
 function media(){const m=navigator.mediaSession,q=queue[idx];if(!m||!q)return;
-  try{m.metadata=new MediaMetadata({title:(q.short||q.ko).slice(0,80),artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}],artist:'sdabkorean · '+lname(L)});m.playbackState=playing?'playing':'paused'}catch(e){}}
+  try{m.metadata=new MediaMetadata({title:(q.short||q.ko).slice(0,80),artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}],artist:'SdabKorean · '+lname(L)});m.playbackState=playing?'playing':'paused'}catch(e){}}
 try{const m=navigator.mediaSession;if(m){m.setActionHandler('play',()=>{if(!playing)start()});m.setActionHandler('pause',()=>{if(playing)stop()});m.setActionHandler('nexttrack',()=>jump(idx+1));m.setActionHandler('previoustrack',()=>jump(idx-1))}}catch(e){}
 const hasAns=q=>!!q.long&&(q.sec==='x'||q.ko.includes('\n\n'));
 function show(){
