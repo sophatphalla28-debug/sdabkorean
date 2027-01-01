@@ -70,7 +70,7 @@ r("  try{if(navigator.wakeLock)lock=await navigator.wakeLock.request('screen')}c
 r("$('play').onclick=()=>{unlockPhone();","$('play').onclick=()=>{AUD.unlock();")
 r("  run();\n}\nfunction stop(m){","  media();run();\n}\nfunction stop(m){")
 r("function show(){\n  const q=queue[idx];\n","function show(){\n  const q=queue[idx];if(playing)media();\n")
-r("let shownSec=null;\n","""let shownSec=null;
+r("let shownSec=null,ansOpen=false,ansFor=null;\n","""let shownSec=null,ansOpen=false,ansFor=null;
 function media(){const m=navigator.mediaSession,q=queue[idx];if(!m||!q)return;
   try{m.metadata=new MediaMetadata({title:(q.short||q.ko).slice(0,80),artist:'ស្តាប់កូរ៉េ · '+lname(L)});m.playbackState=playing?'playing':'paused'}catch(e){}}
 try{const m=navigator.mediaSession;if(m){m.setActionHandler('play',()=>{if(!playing)start()});m.setActionHandler('pause',()=>{if(playing)stop()});m.setActionHandler('nexttrack',()=>jump(idx+1));m.setActionHandler('previoustrack',()=>jump(idx-1))}}catch(e){}
