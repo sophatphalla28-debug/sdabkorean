@@ -5,6 +5,9 @@ P={
 '2d':dict(bg='#ecf6f0',card='#ffffff',ink='#0f281d',muted='#436153',line='#c8dfd2',accent='#0b6b45',ai='#ffffff',soft='#d6eee1',blue='#1858c9',edge='#86b79f',hl='#c2262c',logo='#0b6b45'),
 '3n':dict(bg='#171029',card='#241a3d',ink='#faf7ff',muted='#cdc1e6',line='#3f3163',accent='#cfaeff',ai='#1f0f3d',soft='#37295b',blue='#8ac2ff',edge='#7459a8',hl='#ff8f9a',logo='#f0bd4f'),
 '3d':dict(bg='#f5f0fc',card='#ffffff',ink='#22153d',muted='#5d4d7c',line='#dccff0',accent='#5f34a8',ai='#ffffff',soft='#e9ddfa',blue='#1858c9',edge='#b199da',hl='#c2262c',logo='#5f34a8')}
+# the theme in use since 2027-01-02: dark gray with white, like the user's second photo; gold stays in the logo and the Khmer pattern
+P['n']=dict(bg='#191919',card='#242424',ink='#f4f4f4',muted='#bdbdbd',line='#3a3a3a',accent='#f0f0f0',ai='#191919',soft='#383838',blue='#86bfff',edge='#555555',hl='#ff8a8d',logo='#f0b43c')
+P['d']=dict(bg='#f5f5f4',card='#ffffff',ink='#1a1a1a',muted='#565656',line='#dcdcda',accent='#1f1f1f',ai='#ffffff',soft='#e7e7e5',blue='#1858c9',edge='#b5b5b2',hl='#c2262c',logo='#9a6512')
 def L(h):
     c=[int(h[i:i+2],16)/255 for i in(1,3,5)];c=[x/12.92 if x<=.03928 else((x+.055)/1.055)**2.4 for x in c];return .2126*c[0]+.7152*c[1]+.0722*c[2]
 def C(a,b):

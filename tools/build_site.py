@@ -129,17 +129,18 @@ r('<meta name="theme-color" content="#17110d">','''<meta name="theme-color" cont
 </script>''')
 # the number counts inside its own section, like the list below
 s,k=re.subn(r"\$\('count'\)\.textContent=[^;]*;","{const own=queue.filter(x=>x.sec===q.sec);$('count').textContent=(own.indexOf(q)+1)+' / '+own.length;}",s);assert k==1,k
-# the chosen color theme (number 1, blue), night and day
+# the color theme in use, night and day
 import sys as _s;_s.path.insert(0,str(root/'tools'))
 from themes import P
 css=''
-for k,t in (('1n','dark'),('1d','light')):
+for k,t in (('n','dark'),('d','light')):
     v=P[k];css+=':root[data-skin="angkor"][data-mode="%s"][data-theme="%s"]{--bg:%s;--card:%s;--ink:%s;--muted:%s;--line:%s;--accent:%s;--accent-ink:%s;--soft:%s;--blue:%s;--edge:%s;--hl:%s;--logo:%s}\n'%(t,t,*[v[x] for x in('bg','card','ink','muted','line','accent','ai','soft','blue','edge','hl','logo')])
 r('.hl{color:#e5484d}','.hl{color:var(--hl,#e5484d)}')
 r('background:var(--accent);-webkit-mask:url(logo.svg)','background:var(--logo,var(--accent));-webkit-mask:url(logo.svg)')
-j=s.index('</style>',s.index('#modeBtn{'));s=s[:j]+css+s[j:]
-r('<meta name="theme-color" content="#16110c">','<meta name="theme-color" content="%s">'%P['1n']['bg'])
-r("m==='dark'?'#16110c':'#f4ead8'","m==='dark'?'%s':'%s'"%(P['1n']['bg'],P['1d']['bg']))
+css+='#list li.head button,#list li.head button .n,#list li.head button .car{color:var(--ink)}\n#list li.head button{font-size:14px}\n#list li.head button .n{font-size:13px}\n'
+j=s.index('</style>',s.rindex('#list li.head button .n{'));s=s[:j]+css+s[j:]
+r('<meta name="theme-color" content="#16110c">','<meta name="theme-color" content="%s">'%P['n']['bg'])
+r("m==='dark'?'#16110c':'#f4ead8'","m==='dark'?'%s':'%s'"%(P['n']['bg'],P['d']['bg']))
 assert 'Claude' not in re.sub(r'/\*.*?\*/','',s),[m.group(0) for m in re.finditer('.{30}Claude.{30}',s)]
 (root/'site/index.html').write_text(s,encoding='utf-8')
 print('site/index.html',len(s))
