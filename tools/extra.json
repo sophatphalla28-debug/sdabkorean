@@ -1,73 +1,14 @@
 [
  {
-  "id": "orders-a1",
-  "text": "이쪽으로 와 주세요.",
-  "speed": 0.95
- },
- {
-  "id": "orders-a2",
-  "text": "이것 좀 들어 주세요.",
-  "speed": 0.95
- },
- {
-  "id": "orders-a3",
-  "text": "저기에 놓아 주세요.",
-  "speed": 0.95
- },
- {
-  "id": "orders-a4",
-  "text": "기계를 꺼 주세요.",
-  "speed": 0.95
- },
- {
-  "id": "orders-a5",
-  "text": "만지지 마세요.",
-  "speed": 0.95
- },
- {
-  "id": "orders-a6",
-  "text": "여기를 치워 주세요.",
-  "speed": 0.95
- },
- {
-  "id": "orders-b1",
-  "text": "이리 와!",
-  "voice": "Korean_StrictBoss",
-  "speed": 1.05
- },
- {
-  "id": "orders-b2",
-  "text": "이거 들어!",
-  "voice": "Korean_StrictBoss",
-  "speed": 1.05
- },
- {
-  "id": "orders-b3",
-  "text": "저기다 놔!",
-  "voice": "Korean_StrictBoss",
-  "speed": 1.05
- },
- {
-  "id": "orders-b4",
+  "id": "orders-b4s",
   "text": "기계 꺼!",
   "voice": "Korean_StrictBoss",
-  "speed": 1.05
+  "speed": 0.88
  },
  {
-  "id": "orders-b5",
-  "text": "만지지 마!",
+  "id": "orders-b4t",
+  "text": "기계! 꺼!",
   "voice": "Korean_StrictBoss",
-  "speed": 1.05
- },
- {
-  "id": "orders-b6",
-  "text": "여기 치워!",
-  "voice": "Korean_StrictBoss",
-  "speed": 1.05
- },
- {
-  "id": "orders-c2",
-  "text": "다시 한번 말씀해 주세요.",
-  "voice": "Korean_ReliableYouth"
+  "speed": 0.95
  }
 ]
