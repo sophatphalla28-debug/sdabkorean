@@ -30,14 +30,13 @@ window.sdabCount=(()=>{
   gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
   gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','CH','GB']});
   gtag('js',new Date());
-  gtag('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+  gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
   const j=document.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(j);
-  let last='';
+  let last='/'; /* Google counts the first page itself */
   return {
     page(path,title){if(path===last)return;last=path;const o={page_title:title,page_location:'https://sdabkorean.com'+path};gtag('set',o);gtag('event','page_view',o)},
     event(n,o){gtag('event',n,o||{})}};
 })();
-sdabCount.page('/','Home');
 </script>
 <meta property="og:image" content="https://sdabkorean.com/share.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
