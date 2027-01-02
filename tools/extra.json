@@ -1,73 +1,73 @@
 [
  {
-  "id": "factory-a1",
-  "text": "이것 좀 해 주시겠어요?",
+  "id": "orders-a1",
+  "text": "이쪽으로 와 주세요.",
   "speed": 0.95
  },
  {
-  "id": "factory-a2",
-  "text": "조금 서둘러 주세요.",
+  "id": "orders-a2",
+  "text": "이것 좀 들어 주세요.",
   "speed": 0.95
  },
  {
-  "id": "factory-a3",
-  "text": "잠시만 기다려 주세요.",
+  "id": "orders-a3",
+  "text": "저기에 놓아 주세요.",
   "speed": 0.95
  },
  {
-  "id": "factory-a4",
-  "text": "식사하셨어요?",
+  "id": "orders-a4",
+  "text": "기계를 꺼 주세요.",
   "speed": 0.95
  },
  {
-  "id": "factory-a5",
-  "text": "위험합니다. 비켜 주세요.",
+  "id": "orders-a5",
+  "text": "만지지 마세요.",
   "speed": 0.95
  },
  {
-  "id": "factory-a6",
-  "text": "수고하셨습니다.",
+  "id": "orders-a6",
+  "text": "여기를 치워 주세요.",
   "speed": 0.95
  },
  {
-  "id": "factory-b1",
-  "text": "이거 좀 해 줘.",
+  "id": "orders-b1",
+  "text": "이리 와!",
   "voice": "Korean_StrictBoss",
-  "speed": 1.1
+  "speed": 1.05
  },
  {
-  "id": "factory-b2",
-  "text": "빨리빨리 해!",
+  "id": "orders-b2",
+  "text": "이거 들어!",
   "voice": "Korean_StrictBoss",
-  "speed": 1.1
+  "speed": 1.05
  },
  {
-  "id": "factory-b3",
-  "text": "잠깐만!",
+  "id": "orders-b3",
+  "text": "저기다 놔!",
   "voice": "Korean_StrictBoss",
-  "speed": 1.1
+  "speed": 1.05
  },
  {
-  "id": "factory-b4",
-  "text": "밥 먹었어?",
+  "id": "orders-b4",
+  "text": "기계 꺼!",
   "voice": "Korean_StrictBoss",
-  "speed": 1.1
+  "speed": 1.05
  },
  {
-  "id": "factory-b5",
-  "text": "위험해! 비켜!",
+  "id": "orders-b5",
+  "text": "만지지 마!",
   "voice": "Korean_StrictBoss",
-  "speed": 1.1
+  "speed": 1.05
  },
  {
-  "id": "factory-b6",
-  "text": "고생했어!",
+  "id": "orders-b6",
+  "text": "여기 치워!",
   "voice": "Korean_StrictBoss",
-  "speed": 1.1
+  "speed": 1.05
  },
  {
-  "id": "factory-c1",
-  "text": "네, 알겠습니다!",
+  "id": "orders-c2",
+  "text": "다시 한번 말씀해 주세요.",
   "voice": "Korean_ReliableYouth"
  }
 ]
