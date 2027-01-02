@@ -1,26 +1,80 @@
 [
  {
-  "id": "rest3-v1",
-  "text": "안 맵게 해 주세요.",
-  "voice": "Korean_ColdYoungMan",
-  "speed": 0.75
+  "id": "safe-a1",
+  "text": "안전모를 써 주세요.",
+  "speed": 0.9
  },
  {
-  "id": "rest3-v2",
-  "text": "덜 맵게 해 주세요.",
-  "voice": "Korean_ColdYoungMan",
-  "speed": 0.8
+  "id": "safe-b1",
+  "text": "안전모! 써!",
+  "voice": "Korean_StrictBoss",
+  "speed": 0.88
  },
  {
-  "id": "rest3-v3",
-  "text": "안 매운 걸로 주세요.",
+  "id": "safe-a2",
+  "text": "장갑을 껴 주세요.",
+  "speed": 0.9
+ },
+ {
+  "id": "safe-b2",
+  "text": "장갑! 껴!",
+  "voice": "Korean_StrictBoss",
+  "speed": 0.88
+ },
+ {
+  "id": "safe-a3",
+  "text": "손을 조심하세요.",
+  "speed": 0.9
+ },
+ {
+  "id": "safe-b3",
+  "text": "손! 조심해!",
+  "voice": "Korean_StrictBoss",
+  "speed": 0.88
+ },
+ {
+  "id": "safe-a4",
+  "text": "뛰지 마세요.",
+  "speed": 0.9
+ },
+ {
+  "id": "safe-b4",
+  "text": "뛰지 마!",
+  "voice": "Korean_StrictBoss",
+  "speed": 0.88
+ },
+ {
+  "id": "safe-a5",
+  "text": "뒤를 보세요.",
+  "speed": 0.9
+ },
+ {
+  "id": "safe-b5",
+  "text": "뒤에! 봐!",
+  "voice": "Korean_StrictBoss",
+  "speed": 0.88
+ },
+ {
+  "id": "safe-a6",
+  "text": "올라가지 마세요.",
+  "speed": 0.9
+ },
+ {
+  "id": "safe-b6",
+  "text": "올라가지 마!",
+  "voice": "Korean_StrictBoss",
+  "speed": 0.88
+ },
+ {
+  "id": "safe-c1",
+  "text": "네, 조심하겠습니다!",
   "voice": "Korean_ColdYoungMan",
   "speed": 0.82
  },
  {
-  "id": "rest3-v4",
-  "text": "맵지 않게 해 주세요.",
+  "id": "safe-c2",
+  "text": "위험해요! 조심하세요!",
   "voice": "Korean_ColdYoungMan",
-  "speed": 0.72
+  "speed": 0.82
  }
 ]
