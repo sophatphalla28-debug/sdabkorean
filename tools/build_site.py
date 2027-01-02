@@ -180,6 +180,14 @@ j=s.index('</style>',s.rindex('#list li.head button .n{'));s=s[:j]+css+s[j:]
 s=s.translate({0x17E0+d:str(d) for d in range(10)})
 r("const t=m[l.language]&&m[l.language][l.text.trim()];","const q=m[l.language]||{},x=l.text.trim(),t=q[x]||q[x.replace(/\\d/g,d=>String.fromCharCode(0x17E0+ +d))];")
 r('<meta property="og:type" content="website">','<meta property="og:type" content="website">\n<meta property="og:url" content="https://sdabkorean.com/">\n<link rel="canonical" href="https://sdabkorean.com/">')
+# the user's own website name, Facebook and TikTok at the bottom (2027-01-02)
+r('<p class="disc">','<nav id="own" aria-label="SdabKorean"><a class="site" href="https://sdabkorean.com/">sdabkorean.com</a><a href="https://www.facebook.com/sdabkorean" target="_blank" rel="noopener"><small>Facebook</small>sdabkorean</a><a href="https://www.tiktok.com/@sdabkorean" target="_blank" rel="noopener"><small>TikTok</small>sdabkorean</a></nav>\n<p class="disc">')
+own="""#own{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;text-align:center}
+#own a{border:1px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;padding:10px 8px;font-size:16px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+#own small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+#own .site{grid-column:1/-1;border:0;background:none;color:var(--logo);font-size:19px;padding:4px}
+"""
+j=s.index('</style>',s.rindex('#list li.head button .n{'));s=s[:j]+own+s[j:]
 assert 'Claude' not in re.sub(r'/\*.*?\*/','',s),[m.group(0) for m in re.finditer('.{30}Claude.{30}',s)]
 (root/'site/index.html').write_text(s,encoding='utf-8')
 print('site/index.html',len(s))
