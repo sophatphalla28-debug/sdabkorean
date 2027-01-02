@@ -9,6 +9,8 @@
 <meta property="og:title" content="SdabKorean">
 <meta property="og:description" content="ស្ដាប់មេរៀនភាសាកូរ៉េ ត្រៀមប្រឡង KIIP កម្រិត 3 ជាភាសាខ្មែរ">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://sdabkorean.com/">
+<link rel="canonical" href="https://sdabkorean.com/">
 <meta name="theme-color" content="#191919">
 <script>
 (()=>{const R=document.documentElement;let t=null;try{t=localStorage.getItem('sdabMode')}catch(e){}
@@ -19,7 +21,7 @@
   document.addEventListener('DOMContentLoaded',()=>{put();document.getElementById('modeBtn').onclick=()=>{t=R.dataset.mode==='dark'?'light':'dark';try{localStorage.setItem('sdabMode',t)}catch(e){}put()}});
 })();
 </script>
-<meta property="og:image" content="https://sophatphalla28-debug.github.io/sdabkorean/share.png">
+<meta property="og:image" content="https://sdabkorean.com/share.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="SdabKorean">
@@ -236,6 +238,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:14px}
 #list li.head button,#list li.head button .n,#list li.head button .car{color:var(--ink)}
 #list li.head button{font-size:14px}
 #list li.head button .n{font-size:13px}
+#ko,#qko,#omodel,#qpass{word-break:keep-all}
 .lvl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;border-bottom:1px solid var(--edge)}
 .lvl button{border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;border-radius:0;min-height:46px;padding:8px 2px;font-size:17px;color:var(--muted)}
 .lvl button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--logo);font-weight:600}
