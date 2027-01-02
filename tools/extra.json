@@ -1,80 +1,83 @@
 [
  {
-  "id": "mart-a1",
-  "text": "봉투 필요하세요?",
-  "speed": 0.98
- },
- {
-  "id": "mart-a2",
-  "text": "데워 드릴까요?",
-  "speed": 0.98
- },
- {
-  "id": "mart-a3",
-  "text": "젓가락 필요하세요?",
-  "speed": 0.98
- },
- {
-  "id": "mart-a4",
-  "text": "포인트 있으세요?",
-  "speed": 0.98
- },
- {
-  "id": "mart-a5",
-  "text": "결제는 어떻게 하시겠어요?",
-  "speed": 0.98
- },
- {
-  "id": "mart-a6",
-  "text": "영수증 드릴까요?",
-  "speed": 0.98
- },
- {
-  "id": "mart-b1",
-  "text": "네, 한 장 주세요.",
-  "voice": "Korean_ReliableYouth",
+  "id": "hosp-a1",
+  "text": "처음 오셨어요?",
   "speed": 0.95
  },
  {
-  "id": "mart-b2",
-  "text": "네, 데워 주세요.",
-  "voice": "Korean_ReliableYouth",
+  "id": "hosp-a2",
+  "text": "신분증 보여 주세요.",
   "speed": 0.95
  },
  {
-  "id": "mart-b3",
-  "text": "두 개 주세요.",
-  "voice": "Korean_ReliableYouth",
+  "id": "hosp-a3",
+  "text": "어디가 아프세요?",
+  "speed": 0.95,
+  "voice": "Korean_CalmGentleman"
+ },
+ {
+  "id": "hosp-a4",
+  "text": "언제부터 아프셨어요?",
+  "speed": 0.95,
+  "voice": "Korean_CalmGentleman"
+ },
+ {
+  "id": "hosp-a5",
+  "text": "약 알레르기 있으세요?",
+  "speed": 0.95,
+  "voice": "Korean_CalmGentleman"
+ },
+ {
+  "id": "hosp-a6",
+  "text": "처방전 가지고 약국에 가세요.",
   "speed": 0.95
  },
  {
-  "id": "mart-b4",
+  "id": "hosp-b1",
+  "text": "네, 처음이에요.",
+  "voice": "Korean_ReliableYouth",
+  "speed": 0.9
+ },
+ {
+  "id": "hosp-b2",
+  "text": "외국인등록증, 여기 있어요.",
+  "voice": "Korean_ReliableYouth",
+  "speed": 0.9
+ },
+ {
+  "id": "hosp-b3",
+  "text": "배가 아파요.",
+  "voice": "Korean_ReliableYouth",
+  "speed": 0.9
+ },
+ {
+  "id": "hosp-b4",
+  "text": "어제부터 아팠어요.",
+  "voice": "Korean_ReliableYouth",
+  "speed": 0.9
+ },
+ {
+  "id": "hosp-b5",
   "text": "아니요, 없어요.",
   "voice": "Korean_ReliableYouth",
-  "speed": 0.95
+  "speed": 0.9
  },
  {
-  "id": "mart-b5",
-  "text": "카드로 할게요.",
+  "id": "hosp-b6",
+  "text": "약국이 어디예요?",
   "voice": "Korean_ReliableYouth",
-  "speed": 0.95
+  "speed": 0.9
  },
  {
-  "id": "mart-b6",
-  "text": "아니요, 괜찮아요.",
+  "id": "hosp-r1k",
+  "text": "천천히 말씀해 주세요.",
   "voice": "Korean_ReliableYouth",
-  "speed": 0.95
+  "speed": 0.9
  },
  {
-  "id": "mart-r1k",
-  "text": "이거 얼마예요?",
+  "id": "hosp-r2k",
+  "text": "통역이 필요해요.",
   "voice": "Korean_ReliableYouth",
-  "speed": 0.95
- },
- {
-  "id": "mart-r2k",
-  "text": "라면은 어디에 있어요?",
-  "voice": "Korean_ReliableYouth",
-  "speed": 0.95
+  "speed": 0.9
  }
 ]
