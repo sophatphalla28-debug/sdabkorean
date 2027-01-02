@@ -1,1 +1,26 @@
-[{"id":"rest2-b3","text":"맵지 않게 해 주세요.","voice":"Korean_ColdYoungMan","speed":0.85}]
+[
+ {
+  "id": "rest3-v1",
+  "text": "안 맵게 해 주세요.",
+  "voice": "Korean_ColdYoungMan",
+  "speed": 0.75
+ },
+ {
+  "id": "rest3-v2",
+  "text": "덜 맵게 해 주세요.",
+  "voice": "Korean_ColdYoungMan",
+  "speed": 0.8
+ },
+ {
+  "id": "rest3-v3",
+  "text": "안 매운 걸로 주세요.",
+  "voice": "Korean_ColdYoungMan",
+  "speed": 0.82
+ },
+ {
+  "id": "rest3-v4",
+  "text": "맵지 않게 해 주세요.",
+  "voice": "Korean_ColdYoungMan",
+  "speed": 0.72
+ }
+]
