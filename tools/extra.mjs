@@ -4,7 +4,7 @@ import fs from 'node:fs';import path from 'node:path';
 const ROOT=path.resolve(import.meta.dirname,'..'),OUT=path.join(ROOT,'video-audio'),L=JSON.parse(fs.readFileSync(path.join(ROOT,'tools/extra.json'),'utf8'));
 const CFG=JSON.parse(fs.readFileSync(path.join(ROOT,'config.json'),'utf8')),key=(process.env.MINIMAX_API_KEY||'').trim();
 if(!key){console.error('STOPPED: the secret MINIMAX_API_KEY is missing');process.exit(1)}
-const total=L.reduce((a,l)=>a+l.text.length,0);if(L.length>40||total>1200){console.error('STOPPED: too many lines for one run');process.exit(1)}
+const total=L.reduce((a,l)=>a+l.text.length,0);if(L.length>70||total>1200){console.error('STOPPED: too many lines for one run');process.exit(1)}
 fs.mkdirSync(OUT,{recursive:true});let used=0,bad=0;
 for(const l of L){
   const f=path.join(OUT,l.id.replace(/[^\w-]/g,'')+'.mp3');if(fs.existsSync(f)){console.log('Already there: '+l.id);continue}
