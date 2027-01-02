@@ -6,7 +6,7 @@ s=open(sys.argv[1],encoding='utf-8').read()
 def r(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:70]);s=s.replace(a,b)
-s,k=re.subn(r'<meta name="claude:search"[^>]*>\n?','<meta name="description" content="ស្តាប់កូរ៉េ៖ ស្ដាប់មេរៀនភាសាកូរ៉េជាភាសាខ្មែរ ត្រៀមប្រឡង KIIP (사회통합프로그램) កម្រិត ៣។ ពាក្យ វេយ្យាករណ៍ សន្ទនា រឿង និងតេស្ត។">\n<meta property="og:title" content="ស្តាប់កូរ៉េ · Sdab Korean">\n<meta property="og:description" content="ស្ដាប់មេរៀនភាសាកូរ៉េ ត្រៀមប្រឡង KIIP កម្រិត ៣ ជាភាសាខ្មែរ">\n<meta property="og:type" content="website">\n<meta name="theme-color" content="#17110d">\n<meta property="og:image" content="https://sophatphalla28-debug.github.io/sdabkorean/share.png">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-180.png">\n<meta name="apple-mobile-web-app-title" content="ស្តាប់កូរ៉េ">\n',s);assert k==1
+s,k=re.subn(r'<meta name="claude:search"[^>]*>\n?','<meta name="description" content="ស្តាប់កូរ៉េ៖ ស្ដាប់មេរៀនភាសាកូរ៉េជាភាសាខ្មែរ ត្រៀមប្រឡង KIIP (사회통합프로그램) កម្រិត ៣។ ពាក្យ វេយ្យាករណ៍ សន្ទនា រឿង និងតេស្ត។">\n<meta property="og:title" content="ស្តាប់កូរ៉េ · Sdab Korean">\n<meta property="og:description" content="ស្ដាប់មេរៀនភាសាកូរ៉េ ត្រៀមប្រឡង KIIP កម្រិត ៣ ជាភាសាខ្មែរ">\n<meta property="og:type" content="website">\n<meta name="theme-color" content="#17110d">\n<meta property="og:image" content="https://sdabkorean.com/share.png">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-180.png">\n<meta name="apple-mobile-web-app-title" content="ស្តាប់កូរ៉េ">\n',s);assert k==1
 r('<title>ស្តាប់កូរ៉េ</title>','<title>ស្តាប់កូរ៉េ · Sdab Korean</title>')
 SHIM=r'''<script>
 /* recorded audio files, with the same controls the player already uses */
@@ -163,7 +163,8 @@ $('soonGo').onclick=()=>pickLevel(3);
 function renderNav(){
   renderLevels();
 """)
-css=""".lvl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;border-bottom:1px solid var(--edge)}
+css="""#ko,#qko,#omodel,#qpass{word-break:keep-all}
+.lvl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;border-bottom:1px solid var(--edge)}
 .lvl button{border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;border-radius:0;min-height:46px;padding:8px 2px;font-size:17px;color:var(--muted)}
 .lvl button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--logo);font-weight:600}
 .lvl+.lnav{margin-top:14px}
@@ -178,6 +179,7 @@ j=s.index('</style>',s.rindex('#list li.head button .n{'));s=s[:j]+css+s[j:]
 # numbers are written 1 2 3, not with Khmer digits. Old recordings are listed with Khmer digits, so look for both
 s=s.translate({0x17E0+d:str(d) for d in range(10)})
 r("const t=m[l.language]&&m[l.language][l.text.trim()];","const q=m[l.language]||{},x=l.text.trim(),t=q[x]||q[x.replace(/\\d/g,d=>String.fromCharCode(0x17E0+ +d))];")
+r('<meta property="og:type" content="website">','<meta property="og:type" content="website">\n<meta property="og:url" content="https://sdabkorean.com/">\n<link rel="canonical" href="https://sdabkorean.com/">')
 assert 'Claude' not in re.sub(r'/\*.*?\*/','',s),[m.group(0) for m in re.finditer('.{30}Claude.{30}',s)]
 (root/'site/index.html').write_text(s,encoding='utf-8')
 print('site/index.html',len(s))
