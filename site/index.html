@@ -20,6 +20,25 @@
   document.addEventListener('DOMContentLoaded',()=>{put();document.getElementById('modeBtn').onclick=()=>{t=R.dataset.mode==='dark'?'light':'dark';try{localStorage.setItem('sdabMode',t)}catch(e){}put()}});
 })();
 </script>
+<script>
+/* visitor counter (Google Analytics): visits, open lesson or test, minutes of listening. See privacy.html. Only on the real website, and not for people who turned it off */
+window.sdabCount=(()=>{
+  const ID='G-81XQF88FVD',none={page(){},event(){}};let off=false;
+  try{off=localStorage.getItem('sdabNoCount')==='1'}catch(e){}
+  if(off||!/^(www\.)?sdabkorean\.com$/.test(location.hostname))return none;
+  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','CH','GB']});
+  gtag('js',new Date());
+  gtag('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+  const j=document.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(j);
+  let last='';
+  return {
+    page(path,title){if(path===last)return;last=path;const o={page_title:title,page_location:'https://sdabkorean.com'+path};gtag('set',o);gtag('event','page_view',o)},
+    event(n,o){gtag('event',n,o||{})}};
+})();
+sdabCount.page('/','Home');
+</script>
 <meta property="og:image" content="https://sdabkorean.com/share.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -306,7 +325,7 @@ main.soon .tabs,main.soon .view,main.soon #nav1{display:none}
   <a href="https://www.eps.go.kr" target="_blank" rel="noopener"><span class="lk">ប្រព័ន្ធអនុញ្ញាតការងារបរទេស</span><span class="lw">고용허가제 (EPS) · eps.go.kr</span></a>
 </div>
 <nav id="own" aria-label="SdabKorean"><a class="site" href="https://sdabkorean.com/">sdabkorean.com</a><a href="https://www.facebook.com/sdabkorean" target="_blank" rel="noopener" aria-label="Facebook: sdabkorean"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0866ff" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.tiktok.com/@sdabkorean" target="_blank" rel="noopener" aria-label="TikTok: sdabkorean"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></nav>
-<p class="disc">កម្មវិធីហាត់រៀននេះមិនមែនជាកម្មវិធីផ្លូវការរបស់ 사회통합프로그램 ទេ។ ប្រយោគ រឿង និងតេស្តទាំងអស់សរសេរថ្មី មិនចម្លងពីសៀវភៅទេ។</p>
+<p class="disc">កម្មវិធីហាត់រៀននេះមិនមែនជាកម្មវិធីផ្លូវការរបស់ 사회통합프로그램 ទេ។ ប្រយោគ រឿង និងតេស្តទាំងអស់សរសេរថ្មី មិនចម្លងពីសៀវភៅទេ។<br><a href="privacy.html" style="color:inherit">គេហទំព័រនេះរាប់ចំនួនបងប្អូនដែលចូលមើល ដោយប្រើ Google Analytics · ឯកជនភាព</a></p>
 </main>
 <script>
 /* recorded audio files, with the same controls the player already uses */
@@ -649,7 +668,7 @@ async function start(phone){
   playing=true;hiddenStop=false;chips();$('phoneGo').hidden=true;
   if(!T&&!phone){$('msg').textContent='កំពុងរៀបចំសំឡេង... សូមរង់ចាំ។';for(let i=0;i<20&&!T&&playing;i++){getTts();await sleep(500)}if(!playing)return}
   src=(phone||!T)?'phone':'claude';
-  media();run();
+  cOpen();media();run();
 }
 function stop(m){
   playing=false;token++;quiet();chips();$('msg').textContent=m||'បានផ្អាក។';
@@ -769,7 +788,7 @@ function renderNav(){
   const cur=S.lesson||0;
   $('ddTxt').textContent=lname(L);
   const dl=$('ddList');dl.textContent='';
-  LESSONS.forEach((l,i)=>{if(lvOf(l)!==LV)return;const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.setAttribute('aria-current',i===cur);b.textContent=lname(l)+'  ·  '+l.km;b.onclick=()=>{closeDD();loadLesson(i)};dl.appendChild(b)});
+  LESSONS.forEach((l,i)=>{if(lvOf(l)!==LV)return;const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.setAttribute('aria-current',i===cur);b.textContent=lname(l)+'  ·  '+l.km;b.onclick=()=>{closeDD();loadLesson(i);$('quizView').hidden?cOpen():cTest()};dl.appendChild(b)});
 }
 document.documentElement.dataset.skin='angkor';
 function closeDD(){$('ddList').hidden=true;$('ddBtn').setAttribute('aria-expanded','false')}
@@ -824,6 +843,7 @@ function endQuiz(){
   $('qnum').textContent='ចប់តេស្ត';$('qhint').textContent='ពិន្ទុល្អបំផុត៖ '+best+' / '+qs.length;
   $('qko').textContent=score+' / '+qs.length;$('qopts').textContent='';
   $('qfb').textContent=score>=Math.ceil(qs.length*0.8)?'ល្អណាស់! អ្នកអាចទៅមេរៀនបន្ទាប់បាន។':'សូមស្ដាប់មេរៀនម្ដងទៀត រួចធ្វើតេស្តឡើងវិញ។';
+  sdabCount.event('test_finish',{lesson:cLesson(),test:cKinds[kind]||kind,score});
   $('qsay').hidden=true;$('qnext').hidden=false;$('qnext').textContent='ធ្វើតេស្តម្ដងទៀត';qi=-1;
 }
 $('qnext').onclick=()=>{if(kind==='o'){if(oi<0){newQuiz();return}oi++;oi<=ORAL.length?showO():endO();return}
@@ -835,9 +855,15 @@ function tab(q){
   $('tabL').setAttribute('aria-pressed',!q);$('tabQ').setAttribute('aria-pressed',q);
   if(q){getTts();newQuiz()}else quiet();
 }
-document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;newQuiz()});
-$('tabL').onclick=()=>tab(false);
-$('tabQ').onclick=()=>tab(true);
+/* ---- visitor counter: lesson, test, minutes of listening ---- */
+const cLesson=()=>'Level '+lvOf(L)+' Lesson '+(L.n%100),cPath=()=>'/level-'+lvOf(L)+'/lesson-'+(L.n%100);
+const cOpen=()=>sdabCount.page(cPath(),cLesson()+' · '+L.ko);
+const cKinds={w:'words',g:'grammar',x:'written',o:'speaking'};
+const cTest=()=>sdabCount.page(cPath()+'/test-'+(cKinds[kind]||kind),cLesson()+' test · '+(cKinds[kind]||kind));
+{let was=0,sum=0;setInterval(()=>{const now=Date.now();if(playing&&was){sum+=Math.min(now-was,120000);while(sum>=60000){sum-=60000;sdabCount.event('listen_minute',{lesson:cLesson()})}}was=playing?now:0},5000)}
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;newQuiz();cTest()});
+$('tabL').onclick=()=>{tab(false);cOpen()};
+$('tabQ').onclick=()=>{tab(true);cTest()};
 $('linkToggle').onclick=()=>{const o=$('linkPanel').hidden;$('linkPanel').hidden=!o;$('linkToggle').setAttribute('aria-expanded',String(o))};
 </script>
 </body>
