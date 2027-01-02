@@ -1,97 +1,79 @@
 [
  {
-  "id": "hosp3-b1",
-  "text": "네, 처음이에요.",
+  "id": "phar-a1",
+  "text": "처방전 있으세요?",
+  "speed": 0.9
+ },
+ {
+  "id": "phar-b1",
+  "text": "네, 여기 있어요.",
   "voice": "Korean_CheerfulCoolJunior",
   "speed": 0.9
  },
  {
-  "id": "hosp3-b2",
-  "text": "외국인등록증, 여기 있어요.",
+  "id": "phar-a2",
+  "text": "어디가 불편하세요?",
+  "speed": 0.9
+ },
+ {
+  "id": "phar-b2",
+  "text": "감기약 주세요.",
   "voice": "Korean_CheerfulCoolJunior",
   "speed": 0.9
  },
  {
-  "id": "hosp3-b3",
-  "text": "배가 아파요.",
-  "voice": "Korean_CheerfulCoolJunior",
+  "id": "phar-a3",
+  "text": "다른 약 드시고 있으세요?",
   "speed": 0.9
  },
  {
-  "id": "hosp3-b4",
-  "text": "어제부터 아팠어요.",
-  "voice": "Korean_CheerfulCoolJunior",
-  "speed": 0.9
- },
- {
-  "id": "hosp3-b5",
+  "id": "phar-b3",
   "text": "아니요, 없어요.",
   "voice": "Korean_CheerfulCoolJunior",
   "speed": 0.9
  },
  {
-  "id": "hosp3-b6",
-  "text": "약국이 어디예요?",
+  "id": "phar-a4",
+  "text": "하루에 세 번, 식후에 드세요.",
+  "speed": 0.9
+ },
+ {
+  "id": "phar-b4",
+  "text": "하루에 세 번이요?",
   "voice": "Korean_CheerfulCoolJunior",
   "speed": 0.9
  },
  {
-  "id": "hosp3-r1k",
-  "text": "천천히 말씀해 주세요.",
+  "id": "phar-a5",
+  "text": "이 약은 졸릴 수 있어요.",
+  "speed": 0.9
+ },
+ {
+  "id": "phar-b5",
+  "text": "안 졸린 약 있어요?",
   "voice": "Korean_CheerfulCoolJunior",
   "speed": 0.9
  },
  {
-  "id": "hosp3-r2k",
-  "text": "통역이 필요해요.",
+  "id": "phar-a6",
+  "text": "삼 일분이에요.",
+  "speed": 0.9
+ },
+ {
+  "id": "phar-b6",
+  "text": "네, 얼마예요?",
   "voice": "Korean_CheerfulCoolJunior",
   "speed": 0.9
  },
  {
-  "id": "mart3-b1",
-  "text": "네, 한 장 주세요.",
+  "id": "phar-r1k",
+  "text": "여기에 써 주세요.",
   "voice": "Korean_CheerfulCoolJunior",
   "speed": 0.9
  },
  {
-  "id": "mart3-b2",
-  "text": "네, 데워 주세요.",
-  "voice": "Korean_CheerfulCoolJunior",
-  "speed": 0.9
- },
- {
-  "id": "mart3-b3",
-  "text": "두 개 주세요.",
-  "voice": "Korean_CheerfulCoolJunior",
-  "speed": 0.9
- },
- {
-  "id": "mart3-b4",
-  "text": "아니요, 없어요.",
-  "voice": "Korean_CheerfulCoolJunior",
-  "speed": 0.9
- },
- {
-  "id": "mart3-b5",
-  "text": "카드로 할게요.",
-  "voice": "Korean_CheerfulCoolJunior",
-  "speed": 0.9
- },
- {
-  "id": "mart3-b6",
-  "text": "아니요, 괜찮아요.",
-  "voice": "Korean_CheerfulCoolJunior",
-  "speed": 0.9
- },
- {
-  "id": "mart3-r1k",
-  "text": "이거 얼마예요?",
-  "voice": "Korean_CheerfulCoolJunior",
-  "speed": 0.9
- },
- {
-  "id": "mart3-r2k",
-  "text": "라면은 어디에 있어요?",
+  "id": "phar-r2k",
+  "text": "이 약 어떻게 먹어요?",
   "voice": "Korean_CheerfulCoolJunior",
   "speed": 0.9
  }
