@@ -1,1 +1,80 @@
-[{"id":"phar3-r2k","text":"이거 어떻게 먹어요?","voice":"Korean_CheerfulCoolJunior","speed":0.85}]
+[
+ {
+  "id": "call-a1",
+  "text": "일일구입니다. 무슨 일이세요?",
+  "speed": 0.9
+ },
+ {
+  "id": "call-b1",
+  "text": "사람이 다쳤어요!",
+  "voice": "Korean_CheerfulCoolJunior",
+  "speed": 0.88
+ },
+ {
+  "id": "call-a2",
+  "text": "주소가 어떻게 되세요?",
+  "speed": 0.9
+ },
+ {
+  "id": "call-b2",
+  "text": "안산역 앞이에요.",
+  "voice": "Korean_CheerfulCoolJunior",
+  "speed": 0.88
+ },
+ {
+  "id": "call-a3",
+  "text": "의식이 있어요?",
+  "speed": 0.9
+ },
+ {
+  "id": "call-b3",
+  "text": "네, 있어요.",
+  "voice": "Korean_CheerfulCoolJunior",
+  "speed": 0.88
+ },
+ {
+  "id": "call-a4",
+  "text": "숨을 쉬어요?",
+  "speed": 0.9
+ },
+ {
+  "id": "call-b4",
+  "text": "네, 쉬어요.",
+  "voice": "Korean_CheerfulCoolJunior",
+  "speed": 0.88
+ },
+ {
+  "id": "call-a5",
+  "text": "어디를 다쳤어요?",
+  "speed": 0.9
+ },
+ {
+  "id": "call-b5",
+  "text": "손을 다쳤어요.",
+  "voice": "Korean_CheerfulCoolJunior",
+  "speed": 0.88
+ },
+ {
+  "id": "call-a6",
+  "text": "전화 끊지 마세요.",
+  "speed": 0.9
+ },
+ {
+  "id": "call-b6",
+  "text": "네, 빨리 와 주세요.",
+  "voice": "Korean_CheerfulCoolJunior",
+  "speed": 0.88
+ },
+ {
+  "id": "call-r1k",
+  "text": "한국말을 잘 못해요.",
+  "voice": "Korean_CheerfulCoolJunior",
+  "speed": 0.88
+ },
+ {
+  "id": "call-r2k",
+  "text": "캄보디아어 통역 부탁해요.",
+  "voice": "Korean_CheerfulCoolJunior",
+  "speed": 0.88
+ }
+]
