@@ -1,80 +1,61 @@
 [
  {
-  "id": "safe-a1",
-  "text": "안전모를 써 주세요.",
-  "speed": 0.9
+  "id": "safe2-b2x",
+  "text": "장갑 껴!",
+  "speed": 0.78,
+  "voice": "Korean_StrictBoss"
  },
  {
-  "id": "safe-b1",
-  "text": "안전모! 써!",
-  "voice": "Korean_StrictBoss",
-  "speed": 0.88
+  "id": "safe2-b2y",
+  "text": "장갑을 껴!",
+  "speed": 0.85,
+  "voice": "Korean_StrictBoss"
  },
  {
-  "id": "safe-a2",
-  "text": "장갑을 껴 주세요.",
-  "speed": 0.9
- },
- {
-  "id": "safe-b2",
-  "text": "장갑! 껴!",
-  "voice": "Korean_StrictBoss",
-  "speed": 0.88
- },
- {
-  "id": "safe-a3",
-  "text": "손을 조심하세요.",
-  "speed": 0.9
- },
- {
-  "id": "safe-b3",
-  "text": "손! 조심해!",
-  "voice": "Korean_StrictBoss",
-  "speed": 0.88
- },
- {
-  "id": "safe-a4",
-  "text": "뛰지 마세요.",
-  "speed": 0.9
- },
- {
-  "id": "safe-b4",
+  "id": "safe2-b4x",
   "text": "뛰지 마!",
-  "voice": "Korean_StrictBoss",
-  "speed": 0.88
+  "speed": 0.7,
+  "voice": "Korean_StrictBoss"
  },
  {
-  "id": "safe-a5",
-  "text": "뒤를 보세요.",
-  "speed": 0.9
+  "id": "safe2-b4y",
+  "text": "뛰지 마, 뛰지 마!",
+  "speed": 0.82,
+  "voice": "Korean_StrictBoss"
  },
  {
-  "id": "safe-b5",
-  "text": "뒤에! 봐!",
-  "voice": "Korean_StrictBoss",
-  "speed": 0.88
+  "id": "safe2-b5x",
+  "text": "뒤에 봐!",
+  "speed": 0.72,
+  "voice": "Korean_StrictBoss"
  },
  {
-  "id": "safe-a6",
-  "text": "올라가지 마세요.",
-  "speed": 0.9
+  "id": "safe2-b5y",
+  "text": "뒤를 봐!",
+  "speed": 0.78,
+  "voice": "Korean_StrictBoss"
  },
  {
-  "id": "safe-b6",
-  "text": "올라가지 마!",
-  "voice": "Korean_StrictBoss",
-  "speed": 0.88
+  "id": "safe2-b5z",
+  "text": "뒤에 봐, 뒤에!",
+  "speed": 0.82,
+  "voice": "Korean_StrictBoss"
  },
  {
-  "id": "safe-c1",
-  "text": "네, 조심하겠습니다!",
-  "voice": "Korean_ColdYoungMan",
-  "speed": 0.82
+  "id": "safe2-a4x",
+  "text": "뛰지 마세요.",
+  "speed": 0.75
  },
  {
-  "id": "safe-c2",
-  "text": "위험해요! 조심하세요!",
-  "voice": "Korean_ColdYoungMan",
-  "speed": 0.82
+  "id": "safe2-c2x",
+  "text": "위험해요. 조심하세요!",
+  "speed": 0.74,
+  "voice": "Korean_ColdYoungMan"
+ },
+ {
+  "id": "safe2-c2y",
+  "text": "위험합니다! 조심하세요!",
+  "speed": 0.8,
+  "voice": "Korean_ColdYoungMan"
  }
 ]
